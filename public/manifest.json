@@ -1,0 +1,228 @@
+{
+  "id": "com.dhyafatech.sales-dashboard",
+  "name": "Sales Dashboard",
+  "short_name": "Sales Dashboard",
+  "description": "Advanced sales management system with route optimization, customer management, and real-time analytics",
+  "start_url": "/",
+  "scope": "/",
+  "scope_extensions": [
+    {
+      "type": "origin",
+      "origin": "https://script.google.com"
+    },
+    {
+      "type": "origin",
+      "origin": "https://sheets.googleapis.com"
+    }
+  ],
+  "launch_handler": {
+    "client_mode": ["auto", "navigate-new"]
+  },
+  "permissions": [
+    "geolocation"
+  ],
+  "required_permissions": [
+    "geolocation"
+  ],
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
+  "background_color": "#ffffff",
+  "theme_color": "#321fdb",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["business", "productivity"],
+  "screenshots": [
+    {
+      "src": "/screenshots/dashboard-wide-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard Overview"
+    },
+    {
+      "src": "/screenshots/customers-wide-1920x1080.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Customer Management"
+    },
+    {
+      "src": "/screenshots/routes-narrow-1170x2532.png",
+      "sizes": "1170x2532",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Routes Map View"
+    },
+    {
+      "src": "/screenshots/analytics-narrow-1170x2532.png",
+      "sizes": "1170x2532",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Performance Analytics"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الرئيسية",
+      "short_name": "الرئيسية",
+      "description": "الصفحة الرئيسية",
+      "url": "/",
+      "icons": [
+        {
+          "src": "/icons/shortcut-home-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "العملاء",
+      "short_name": "العملاء",
+      "description": "إدارة العملاء والعقود",
+      "url": "/customers",
+      "icons": [
+        {
+          "src": "/icons/shortcut-customers-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "المسارات والطرق",
+      "short_name": "المسارات",
+      "description": "عرض وإدارة مسارات التوزيع",
+      "url": "/rep-routes",
+      "icons": [
+        {
+          "src": "/icons/shortcut-routes-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "الإشعارات",
+      "short_name": "الإشعارات",
+      "description": "مركز الإشعارات والتنبيهات",
+      "url": "/notification-center",
+      "icons": [
+        {
+          "src": "/icons/shortcut-notifications-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/upload",
+      "accept": {
+        "text/csv": [".csv"],
+        "application/vnd.ms-excel": [".xls"],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"]
+      },
+      "icons": [
+        {
+          "src": "/icons/file-csv-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ],
+      "launch_type": "single-client"
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "media",
+          "accept": ["image/*", "video/*"]
+        }
+      ]
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "mailto",
+      "url": "/contact?email=%s"
+    }
+  ],
+  "note_taking": {
+    "new_note_url": "/notes/new",
+    "list_notes_url": "/notes"
+  },
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.dhyafatech.sales",
+      "id": "com.dhyafatech.sales"
+    },
+    {
+      "platform": "windows",
+      "url": "https://www.microsoft.com/store/apps/9nblggh4nns1",
+      "id": "DhyafaTech.SalesDashboard"
+    }
+  ],
+  "prefer_related_applications": false,
+  "iarc_rating_id": "e84b9d60-1c63-4562-8fbe-abda1b3e857f",
+  "screenshots_version": 1
+}

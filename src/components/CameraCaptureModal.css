@@ -1,0 +1,513 @@
+
+.camera-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: flex !important;
+    align-items: stretch;
+    justify-content: stretch;
+    height: 100vh;
+    width: 100vw;
+}
+
+.camera-modal .modal-content {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.camera-modal .modal-header {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 100%);
+    border: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 45px 15px 15px; /* Extra top padding for status bar */
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.camera-modal .modal-header .btn-close {
+    opacity: 1;
+    filter: invert(1);
+    transform: scale(0.8);
+}
+
+.camera-modal .modal-body {
+    padding: 0;
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.camera-top-controls {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 20px;
+}
+
+.camera-top-controls button {
+    background: none;
+    border: none;
+    color: white;
+    padding: 8px;
+    font-size: 20px;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+}
+
+.camera-top-controls button:active {
+    opacity: 0.7;
+}
+
+.flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    z-index: 10;
+    pointer-events: none;
+    animation: flashFade 0.3s ease-out forwards;
+}
+
+@keyframes flashFade {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.focus-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: focusIn 0.3s ease-out forwards;
+}
+
+@keyframes focusIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.5);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.camera-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+.camera-controls .capture-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid rgba(255,255,255,0.3);
+    padding: 0;
+    transition: transform 0.2s;
+}
+
+.camera-controls .capture-btn:active {
+    transform: scale(0.95);
+}
+
+.camera-mode-selector {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 25px;
+    padding: 8px 15px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.camera-mode-selector button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 14px;
+    padding: 5px 10px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.camera-mode-selector button.active {
+    opacity: 1;
+}
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.camera-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 120px; /* Space for bottom controls */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+}
+
+.camera-frame video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror effect for front camera */
+}
+
+.camera-modal video {
+    border: none;
+}
+
+.camera-modal .camera-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 120px;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.camera-modal .camera-modes {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+    padding: 0 20px;
+    margin-bottom: 5px;
+}
+
+.camera-modal .camera-mode {
+    color: #fff;
+    opacity: 0.7;
+    font-size: 13px;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    padding: 5px 0;
+    position: relative;
+}
+
+.camera-modal .camera-mode.active {
+    opacity: 1;
+}
+
+.camera-modal .camera-mode.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #fff;
+}
+
+.camera-modal .main-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 40px;
+}
+
+.camera-modal .capture-button {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    padding: 0;
+    margin: 0;
+    position: relative;
+    border: none;
+    outline: none;
+    background: none;
+}
+
+.camera-modal .capture-button::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+.camera-modal .capture-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    border: 4px solid #fff;
+}
+
+.camera-modal .capture-button:active::before {
+    transform: scale(0.95);
+}
+
+.camera-modal .switch-camera {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.camera-modal .switch-camera img {
+    width: 30px;
+    height: 30px;
+    filter: invert(1);
+}
+
+.camera-modal .switch-camera:active {
+    background-color: rgba(255,255,255,0.4);
+    transform: scale(0.95);
+}
+
+.camera-modal .close-button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(0,0,0,0.5);
+    border: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    transition: all 0.2s ease;
+}
+
+.camera-modal .alert-danger {
+    text-align: center;
+    padding: 20px;
+    margin: 20px;
+    background-color: rgba(0,0,0,0.8);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.camera-modal .camera-instructions {
+    text-align: left;
+    margin: 20px auto;
+    max-width: 400px;
+    padding-left: 20px;
+}
+
+.camera-modal .camera-instructions li {
+    margin-bottom: 15px;
+    line-height: 1.5;
+    font-size: 1rem;
+}
+
+.camera-modal .camera-instructions .sub-instructions {
+    margin-top: 10px;
+}
+
+.camera-modal .camera-instructions .sub-instructions ul {
+    margin-top: 5px;
+    margin-bottom: 10px;
+    padding-left: 20px;
+}
+
+.camera-modal .camera-instructions .sub-instructions li {
+    margin-bottom: 5px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.camera-modal .btn-outline-primary {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.camera-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    pointer-events: none;
+}
+
+.camera-grid-line {
+    border: 0.5px solid rgba(255,255,255,0.3);
+}
+
+.camera-focus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    width: 80px;
+    height: 80px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.camera-focus.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.camera-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    transition: opacity 0.1s ease;
+}
+
+.camera-flash.active {
+    opacity: 1;
+}
+
+/* Landscape mode */
+@media (orientation: landscape) {
+    .camera-modal .camera-controls {
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        flex-direction: column;
+        padding: 20px;
+        background: linear-gradient(to left, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+        height: 100%;
+        width: auto;
+    }
+}
+
+/* iOS Safe Areas */
+@supports (padding: max(0px)) {
+    .camera-modal {
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    .camera-modal .camera-controls {
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+    }
+}
+
+.camera-modal .btn-outline-primary:hover {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.camera-modal .alert-danger .btn {
+    min-width: 200px;
+    transition: all 0.2s;
+    margin: 5px 0;
+}
+
+.camera-modal .alert-danger .btn-primary {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.camera-modal .alert-danger .btn-link {
+    color: #0d6efd;
+    text-decoration: none;
+}
+
+.camera-modal .alert-danger .btn:hover {
+    transform: scale(1.02);
+}
+
+.camera-modal .fa-camera-slash {
+    color: #dc3545;
+    margin-bottom: 15px;
+}
+
+.camera-modal .alert-danger h5 {
+    color: #dc3545;
+    margin-bottom: 10px;
+    font-weight: 600;
+}

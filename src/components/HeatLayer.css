@@ -1,0 +1,92 @@
+.heat-cluster-tooltip {
+    background-color: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 4px;
+    padding: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    font-size: 12px;
+}
+
+.heat-tooltip {
+    line-height: 1.4;
+}
+
+.heat-tooltip strong {
+    color: #321fdb;
+}
+
+.customer-location-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.marker-pin {
+    width: 30px;
+    height: 30px;
+    border-radius: 50% 50% 50% 0;
+    background: #00796b;
+    position: absolute;
+    transform: rotate(-45deg);
+    left: 50%;
+    top: 50%;
+    margin: -15px 0 0 -15px;
+}
+
+.marker-pin::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    margin: 3px 0 0 3px;
+    background: #fff;
+    position: absolute;
+    border-radius: 50%;
+}
+
+.map-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background-color: white;
+    padding: 10px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.map-controls label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.map-controls input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Cluster customization */
+.marker-cluster-small {
+    background-color: rgba(50, 31, 219, 0.3);
+}
+.marker-cluster-small div {
+    background-color: rgba(50, 31, 219, 0.6);
+}
+
+.marker-cluster-medium {
+    background-color: rgba(255, 152, 0, 0.3);
+}
+.marker-cluster-medium div {
+    background-color: rgba(255, 152, 0, 0.6);
+}
+
+.marker-cluster-large {
+    background-color: rgba(244, 67, 54, 0.3);
+}
+.marker-cluster-large div {
+    background-color: rgba(244, 67, 54, 0.6);
+}

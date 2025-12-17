@@ -1,0 +1,978 @@
+/* ============================================
+   UNIVERSAL MODERN PAGE STYLING
+   Applied across all frontend pages
+   
+   COREUI TO MODERN CLASS REPLACEMENT GUIDE:
+   
+   CARDS:
+   <CCard> → <div className="modern-card">
+   <CCardHeader> → <div className="modern-card-header">
+   <CCardBody> → <div className="modern-card-body">
+   
+   BUTTONS:
+   <CButton color="primary"> → <button className="modern-btn modern-btn-primary">
+   <CButton color="secondary"> → <button className="modern-btn modern-btn-secondary">
+   <CButton color="success"> → <button className="modern-btn modern-btn-success">
+   <CButton color="danger"> → <button className="modern-btn modern-btn-danger">
+   
+   INPUTS:
+   <CFormInput> → <input className="modern-input">
+   <CFormTextarea> → <textarea className="modern-textarea">
+   <CFormSelect> → <select className="modern-select">
+   
+   MODALS:
+   <CModal> → <div className="modern-modal"> (wrap in .modern-modal-overlay)
+   <CModalHeader> → <div className="modern-modal-header">
+   <CModalTitle> → <h5 className="modern-modal-title">
+   <CModalBody> → <div className="modern-modal-body">
+   <CModalFooter> → <div className="modern-modal-footer">
+   <CCloseButton> → <button className="modern-modal-close">×</button>
+   
+   BADGES:
+   <CBadge color="primary"> → <span className="modern-badge modern-badge-primary">
+   <CBadge color="success"> → <span className="modern-badge modern-badge-success">
+   <CBadge color="warning"> → <span className="modern-badge modern-badge-warning">
+   <CBadge color="danger"> → <span className="modern-badge modern-badge-danger">
+   <CBadge color="info"> → <span className="modern-badge modern-badge-info">
+   
+   ALERTS:
+   <CAlert color="success"> → <div className="modern-alert modern-alert-success">
+   <CAlert color="warning"> → <div className="modern-alert modern-alert-warning">
+   <CAlert color="danger"> → <div className="modern-alert modern-alert-danger">
+   <CAlert color="info"> → <div className="modern-alert modern-alert-info">
+   
+   TABLES:
+   <CTable> → <table className="modern-table"> (wrap in .modern-table-wrapper)
+   
+   TABS:
+   <CNav variant="tabs"> → <div className="modern-tabs">
+   <CNavLink> → <button className="modern-tab">
+   
+   LOADING:
+   <CSpinner> → <div className="modern-spinner"></div>
+   
+   SEARCH:
+   <CInputGroup>
+     <CInputGroupText><CIcon icon={cilSearch} /></CInputGroupText>
+     <CFormInput />
+   </CInputGroup>
+   → 
+   <div className="modern-search-wrapper">
+     <CIcon icon={cilSearch} className="modern-search-icon" />
+     <input className="modern-search-input" />
+   </div>
+   
+   See individual class comments below for detailed styling information
+   ============================================ */
+
+/* Main Container */
+/* Replaces: <div className="container"> or page wrapper */
+.modern-page-container {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  min-height: 100vh;
+  padding: 2rem 0;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+.modern-page-container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(99, 78, 155, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(99, 78, 155, 0.03) 0%, transparent 50%);
+  animation: particleFloat 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(50px, -30px); }
+}
+
+/* Header Section */
+/* Replaces: <CCardHeader> or page header divs */
+.modern-header {
+  background: white;
+  /* Removed backdrop-filter for maximum performance */
+  border-radius: 24px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 
+    0 8px 32px rgba(99, 78, 155, 0.08),
+    0 2px 8px rgba(99, 78, 155, 0.04);
+  border: 1px solid rgba(99, 78, 155, 0.1);
+  position: relative;
+  z-index: 1;
+  animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modern-header-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.modern-header-subtitle {
+  color: #6c757d;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+/* Hero Icon */
+.modern-hero-icon {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Content Cards */
+/* Replaces: <CCard> */
+.modern-card {
+  background: white;
+  /* Removed backdrop-filter for maximum performance */
+  border: none;
+  border-radius: 20px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(99, 78, 155, 0.04);
+  transition: box-shadow 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.5rem;
+}
+
+.modern-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.15),
+    0 4px 16px rgba(99, 78, 155, 0.1);
+}
+
+.modern-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #634e9b 0%, #8b7bb8 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modern-card:hover::before {
+  opacity: 1;
+}
+
+/* Replaces: <CCardHeader> */
+.modern-card-header {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+/* Replaces: <CCardBody> */
+.modern-card-body {
+  padding: 1.5rem;
+}
+
+/* Buttons */
+/* Replaces: <CButton> - Base button styles */
+.modern-btn {
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Replaces: <CButton color="primary"> */
+.modern-btn-primary {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 78, 155, 0.3);
+}
+
+.modern-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 78, 155, 0.4);
+  color: white;
+}
+
+/* Replaces: <CButton color="secondary"> */
+.modern-btn-secondary {
+  background: rgba(99, 78, 155, 0.1);
+  color: #634e9b;
+  border: 2px solid rgba(99, 78, 155, 0.2);
+}
+
+.modern-btn-secondary:hover {
+  background: rgba(99, 78, 155, 0.15);
+  transform: translateY(-2px);
+  color: #634e9b;
+}
+
+/* Replaces: <CButton color="danger"> */
+.modern-btn-danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 2px solid rgba(239, 68, 68, 0.2);
+}
+
+.modern-btn-danger:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Replaces: <CButton color="success"> */
+.modern-btn-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.modern-btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  color: white;
+}
+
+/* Input Fields */
+/* Replaces: <CFormInput> or <input className="form-control"> */
+.modern-input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid rgba(99, 78, 155, 0.15);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: #ffffff;
+  color: #1a202c;
+  font-weight: 400;
+  transition: none;
+  box-shadow: none;
+  /* Optimize for typing performance */
+  will-change: auto;
+  contain: layout style;
+}
+
+.modern-input:hover {
+  border-color: rgba(99, 78, 155, 0.25);
+  /* Removed all animations for performance */
+}
+
+.modern-input:focus {
+  outline: none;
+  border-color: #634e9b;
+  background: white;
+  /* Removed all animations for performance */
+}
+
+/* Replaces: <CFormTextarea> or <textarea className="form-control"> */
+.modern-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 1rem;
+  border: 2px solid rgba(99, 78, 155, 0.15);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #1a202c;
+  font-weight: 400;
+  background: white;
+  resize: vertical;
+  transition: none;
+  font-family: inherit;
+  box-shadow: none;
+  line-height: 1.6;
+  /* Optimize for typing performance */
+  will-change: auto;
+  contain: layout style;
+}
+
+.modern-textarea:hover {
+  border-color: rgba(99, 78, 155, 0.25);
+  /* Removed all animations for performance */
+}
+
+.modern-textarea:focus {
+  outline: none;
+  border-color: #634e9b;
+  background: white;
+  /* Removed all animations for performance */
+}
+
+/* Replaces: <CFormSelect> or <select className="form-select"> */
+.modern-select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  padding-right: 2.5rem;
+  border: 2px solid rgba(99, 78, 155, 0.15);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: white;
+  color: #1a202c;
+  font-weight: 500;
+  cursor: pointer;
+  transition: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23634e9b' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  box-shadow: none;
+  will-change: auto;
+  contain: layout style;
+}
+
+.modern-select:hover {
+  border-color: rgba(99, 78, 155, 0.25);
+  /* Removed all animations for instant response */
+}
+
+.modern-select:focus {
+  outline: none;
+  border-color: #634e9b;
+  background: white;
+  /* Removed all animations for instant response */
+}
+
+/* Search Bar */
+/* Replaces: <CInputGroup> with search functionality */
+.modern-search-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+/* Replaces: <CFormInput type="search"> */
+.modern-search-input {
+  width: 100%;
+  padding: 1rem 1.5rem 1rem 3.5rem;
+  border: 2px solid transparent;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  background: white;
+  /* Removed backdrop-filter for performance */
+  box-shadow: 0 8px 32px rgba(99, 78, 155, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modern-search-input:focus {
+  border-color: #634e9b;
+  box-shadow: 0 8px 32px rgba(99, 78, 155, 0.2);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Replaces: <CInputGroupText> with search icon */
+.modern-search-icon {
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #634e9b;
+  font-size: 1.25rem;
+  pointer-events: none;
+}
+
+/* Tables */
+/* Replaces: <CCard> wrapping <CTable> */
+.modern-table-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+/* Replaces: <CTable> */
+.modern-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.modern-table thead {
+  background: linear-gradient(135deg, rgba(99, 78, 155, 0.1) 0%, rgba(99, 78, 155, 0.05) 100%);
+}
+
+.modern-table th {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  font-weight: 700;
+  color: #634e9b;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid rgba(99, 78, 155, 0.2);
+}
+
+.modern-table th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.modern-table th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.modern-table td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(99, 78, 155, 0.08);
+  color: #1a202c;
+  font-weight: 500;
+}
+
+.modern-table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.modern-table tbody tr:hover {
+  background: rgba(99, 78, 155, 0.05);
+  transform: scale(1.01);
+}
+
+/* Modals */
+/* Replaces: Modal backdrop/overlay */
+.modern-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* Removed backdrop-filter for performance */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 2rem;
+  opacity: 1;
+}
+
+/* Replaces: <CModal> */
+.modern-modal {
+  background: #ffffff;
+  /* Removed backdrop-filter for performance */
+  border-radius: 24px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 
+    0 24px 64px rgba(0, 0, 0, 0.15),
+    0 8px 32px rgba(99, 78, 155, 0.2);
+  border: 1px solid rgba(99, 78, 155, 0.1);
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  /* Optimize rendering */
+  will-change: auto;
+}
+
+/* Replaces: <CModalHeader> */
+.modern-modal-header {
+  padding: 2rem 2rem 1.5rem;
+  border-bottom: 2px solid rgba(99, 78, 155, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+  position: relative;
+}
+
+/* Replaces: <CModalTitle> */
+.modern-modal-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1a202c;
+  margin: 0;
+}
+
+/* Replaces: <CCloseButton> or modal close button */
+.modern-modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(99, 78, 155, 0.1);
+  color: #634e9b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.modern-modal-close:hover {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  color: white;
+  transform: rotate(90deg);
+}
+
+/* Replaces: <CModalBody> */
+.modern-modal-body {
+  padding: 2rem;
+  overflow-y: auto;
+  max-height: calc(90vh - 200px);
+  /* Optimize scrolling performance */
+  -webkit-overflow-scrolling: touch;
+  contain: layout style paint;
+}
+
+/* Replaces: <CModalFooter> */
+.modern-modal-footer {
+  padding: 1.5rem 2rem;
+  border-top: 2px solid rgba(99, 78, 155, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+/* Badges */
+/* Replaces: <CBadge> - Base badge styles */
+.modern-badge {
+  padding: 0.375rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+/* Replaces: <CBadge color="primary"> */
+.modern-badge-primary {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  color: white;
+}
+
+/* Replaces: <CBadge color="success"> */
+.modern-badge-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+/* Replaces: <CBadge color="warning"> */
+.modern-badge-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+/* Replaces: <CBadge color="danger"> */
+.modern-badge-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+/* Replaces: <CBadge color="info"> */
+.modern-badge-info {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+.modern-badge:hover {
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading Spinner */
+/* Replaces: <CSpinner> */
+.modern-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(99, 78, 155, 0.1);
+  border-top-color: #634e9b;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.modern-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+/* Alerts */
+/* Replaces: <CAlert> - Base alert styles */
+.modern-alert {
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border-left: 4px solid;
+  /* Removed backdrop-filter for performance */
+  font-weight: 500;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Replaces: <CAlert color="success"> */
+.modern-alert-success {
+  background: rgba(16, 185, 129, 0.1);
+  border-left-color: #10b981;
+  color: #059669;
+}
+
+/* Replaces: <CAlert color="warning"> */
+.modern-alert-warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-left-color: #f59e0b;
+  color: #d97706;
+}
+
+/* Replaces: <CAlert color="danger"> */
+.modern-alert-danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-left-color: #ef4444;
+  color: #dc2626;
+}
+
+/* Replaces: <CAlert color="info"> */
+.modern-alert-info {
+  background: rgba(59, 130, 246, 0.1);
+  border-left-color: #3b82f6;
+  color: #2563eb;
+}
+
+/* Tabs */
+/* Replaces: <CNav variant="tabs"> or tab container */
+.modern-tabs {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(248, 249, 250, 0.8);
+  padding: 0.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+/* Replaces: <CNavLink> or tab button */
+.modern-tab {
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #495057;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.modern-tab:hover {
+  background: rgba(99, 78, 155, 0.1);
+  color: #634e9b;
+}
+
+.modern-tab.active {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 78, 155, 0.3);
+}
+
+/* Empty State */
+/* Replaces: Custom empty state divs */
+.modern-empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.modern-empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+  color: #94a3b8;
+}
+
+.modern-empty-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.modern-empty-subtext {
+  font-size: 1rem;
+  color: #94a3b8;
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar */
+.modern-scrollbar::-webkit-scrollbar,
+.modern-modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-track,
+.modern-modal-body::-webkit-scrollbar-track {
+  background: rgba(99, 78, 155, 0.05);
+  border-radius: 10px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb,
+.modern-modal-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  border-radius: 10px;
+}
+
+.modern-scrollbar::-webkit-scrollbar-thumb:hover,
+.modern-modal-body::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #8b7bb8 0%, #634e9b 100%);
+}
+
+/* Grid Layouts */
+/* Replaces: <CRow> with custom grid */
+.modern-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.modern-grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.modern-grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.modern-grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modern-page-container {
+    padding: 1rem 0;
+  }
+
+  .modern-header {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .modern-header-title {
+    font-size: 1.75rem;
+  }
+
+  .modern-card {
+    border-radius: 16px;
+  }
+
+  .modern-modal {
+    max-width: 100%;
+    margin: 1rem;
+    border-radius: 20px;
+  }
+
+  .modern-modal-body {
+    padding: 1.5rem;
+  }
+
+  .modern-grid-2,
+  .modern-grid-3,
+  .modern-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .modern-header-title {
+    font-size: 1.5rem;
+  }
+
+  .modern-search-input {
+    font-size: 1rem;
+    padding: 0.875rem 1.25rem 0.875rem 3rem;
+  }
+
+  .modern-btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* RTL (Right-to-Left) Support */
+[dir="rtl"] .modern-page-container {
+  text-align: right;
+}
+
+[dir="rtl"] .modern-search-icon {
+  right: 1.25rem;
+  left: auto;
+}
+
+[dir="rtl"] .modern-search-input {
+  padding-right: 3.5rem;
+  padding-left: 1.5rem;
+}
+
+[dir="rtl"] .modern-modal-close {
+  right: auto;
+  left: 1.5rem;
+}
+
+[dir="rtl"] .modern-alert {
+  border-left: none;
+  border-right: 4px solid;
+}
+
+[dir="rtl"] .modern-table th,
+[dir="rtl"] .modern-table td {
+  text-align: right;
+}
+
+/* ============================================
+   CRITICAL PERFORMANCE OPTIMIZATIONS FOR MODAL INPUTS
+   Prevents re-render lag and typing issues
+   ============================================ */
+
+/* Apply to ALL inputs/textareas in modals - CoreUI and Modern */
+.modern-modal input,
+.modern-modal textarea,
+.modern-modal select,
+.modern-modal .modern-input,
+.modern-modal .modern-textarea,
+.modern-modal .modern-select,
+.modern-modal .form-control,
+.modern-modal .form-select,
+.modal input,
+.modal textarea,
+.modal select,
+.modal .form-control,
+.modal .form-select {
+  /* CRITICAL: Remove ALL transitions and animations for instant typing */
+  transition: none !important;
+  box-shadow: none !important;
+  will-change: auto !important;
+  contain: layout style !important;
+  font-weight: 400 !important;
+  background: white !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.modern-modal input:hover,
+.modern-modal textarea:hover,
+.modern-modal select:hover,
+.modal input:hover,
+.modal textarea:hover,
+.modal select:hover {
+  /* Minimal hover state - no animations */
+  border-color: rgba(99, 78, 155, 0.25) !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+
+.modern-modal input:focus,
+.modern-modal textarea:focus,
+.modern-modal select:focus,
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus {
+  /* Only show focus state, no animations */
+  border-color: #634e9b !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+  background: white !important;
+}
+
+/* Utility Classes */
+.modern-text-gradient {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.modern-shadow-sm {
+  box-shadow: 0 4px 16px rgba(99, 78, 155, 0.08);
+}
+
+.modern-shadow-md {
+  box-shadow: 0 8px 32px rgba(99, 78, 155, 0.15);
+}
+
+.modern-shadow-lg {
+  box-shadow: 0 12px 48px rgba(99, 78, 155, 0.25);
+}
+
+.modern-hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modern-hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(99, 78, 155, 0.2);
+}
+

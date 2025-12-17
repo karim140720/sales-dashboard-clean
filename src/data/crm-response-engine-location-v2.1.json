@@ -1,0 +1,234 @@
+{
+  "version": "2.1.0",
+  "description": "Enhanced location-aware AI validation engine integrating GPS tracking with CRM fraud detection",
+  "metadata": {
+    "generated": "2025-12-08",
+    "dataSource": ["Visits.json (44942 records)", "CRM.json (133401 records)", "GlobalLocationContext (live GPS)"],
+    "totalRecordsAnalyzed": 178343,
+    "locationTrackingEnabled": true,
+    "fraudDetectionLayers": 5,
+    "updateFrequency": "Real-time"
+  },
+  "locationFraudDetection": {
+    "impossibleTravel": {
+      "description": "Detects agents traveling between distant locations faster than physically possible",
+      "rules": [
+        {
+          "rule": "IF distance > 5km AND time < distance/maxSpeed THEN CRITICAL FRAUD",
+          "maxSpeed": 200,
+          "unit": "km/h",
+          "severity": "CRITICAL",
+          "conviction": 0.98,
+          "action": "Immediate review - agent may be batch-entering fake calls"
+        }
+      ],
+      "examples": [
+        "Agent recorded in Cairo at 14:00, then Alexandria at 14:15 (200km = 2.6 hours drive)",
+        "Distance: 200km, Time: 15 minutes, Required Speed: 800 km/h"
+      ]
+    },
+    "disabledTracking": {
+      "description": "Agent claims to be working but location tracking is disabled/absent",
+      "rules": [
+        {
+          "rule": "IF CRM_entry_during_work_hours AND no_location_data THEN MEDIUM_FRAUD",
+          "severity": "MEDIUM",
+          "conviction": 0.75,
+          "action": "Flag entry - verify if tracking was intentionally disabled"
+        }
+      ],
+      "context": "Some agents disable tracking to avoid surveillance, potentially hiding work location mismatches"
+    },
+    "stationaryPatterns": {
+      "description": "Agent remains in same location for extended periods (suggests office work instead of field visits)",
+      "rules": [
+        {
+          "rule": "IF location_change < 100meters FOR > 2hours THEN flag: OFFICE_WORK",
+          "severity": "LOW",
+          "conviction": 0.4,
+          "action": "Normal if agent is based in office, suspicious if supposed to be in field"
+        }
+      ]
+    },
+    "geographicCoverage": {
+      "description": "Validates coverage patterns against claimed visits",
+      "rules": [
+        {
+          "rule": "IF customer_location > 50km_from_agent_coverage_area THEN flag: IMPOSSIBLE_VISIT",
+          "severity": "HIGH",
+          "conviction": 0.85,
+          "action": "Impossible for agent to visit this customer - agent was elsewhere"
+        }
+      ]
+    },
+    "clusterAnalysis": {
+      "description": "Detects when agents batch-create entries from single location",
+      "pattern": "Multiple calls entered within seconds from same GPS cluster",
+      "indicators": [
+        "15+ calls entered within 5 minutes from identical location",
+        "All calls show different customer locations but agent stayed still",
+        "Responses are copy-pasted or robotic"
+      ],
+      "action": "Flag batch as fraudulent - agent created entries without actually visiting"
+    }
+  },
+  "enhancedFraudScoringLayers": {
+    "layer1": {
+      "name": "Logical Inconsistency",
+      "weight": 0.40,
+      "description": "CRM field value consistency (Wrong Number + response = impossible)"
+    },
+    "layer2": {
+      "name": "Behavioral Anomaly",
+      "weight": 0.25,
+      "description": "Response pattern analysis and repetition detection"
+    },
+    "layer3": {
+      "name": "Location Anomaly",
+      "weight": 0.20,
+      "description": "GPS tracking validation and impossible travel detection",
+      "subLayers": [
+        "impossibleTravel: 35 points",
+        "disabledTracking: 15 points",
+        "stationaryBehavior: 8 points"
+      ]
+    },
+    "layer4": {
+      "name": "Statistical Outlier",
+      "weight": 0.10,
+      "description": "Agent performance benchmarking"
+    },
+    "layer5": {
+      "name": "Context Mismatch",
+      "weight": 0.05,
+      "description": "Day/time context analysis"
+    }
+  },
+  "locationValidationRules": {
+    "workingHoursTracking": {
+      "description": "Expected location tracking during work hours",
+      "workingHours": {
+        "start": "08:00",
+        "end": "18:00",
+        "timezone": "EET"
+      },
+      "expectations": {
+        "fieldAgent": {
+          "trackingRequired": true,
+          "frequencyMinutes": 5,
+          "coverageAreaKm2": "> 10"
+        },
+        "officeAgent": {
+          "trackingRequired": true,
+          "frequencyMinutes": 30,
+          "coverageAreaKm2": "< 1"
+        },
+        "managerAgent": {
+          "trackingRequired": true,
+          "frequencyMinutes": 60,
+          "coverageAreaKm2": "variable"
+        }
+      }
+    },
+    "travelTimeValidation": {
+      "description": "Validates claimed travel between customer visits",
+      "avgCitySpeed": 40,
+      "avgHighwaySpeed": 100,
+      "maxTrafficDelay": 0.5,
+      "rule": "actual_time > (distance/speed) * (1 + traffic_factor) checks for rushing"
+    },
+    "geofencing": {
+      "description": "Define service areas where each agent should operate",
+      "serviceAreas": {
+        "CairoTeam": {
+          "centerLat": 30.0444,
+          "centerLng": 31.2357,
+          "radiusKm": 50
+        },
+        "AlexTeam": {
+          "centerLat": 31.2001,
+          "centerLng": 29.9187,
+          "radiusKm": 30
+        }
+      }
+    }
+  },
+  "agentLocationProfiles": {
+    "speedVisitorPattern": {
+      "locationBehavior": "Multiple location stamps within 3-minute intervals",
+      "riskAssessment": "HIGH - Suggests manual checking or fake entries",
+      "validationRequired": "GPS distance between timestamps must be < 1km",
+      "example": "s.mursi@dhyafatech.com: 15 visits in 26 minutes from same GPS cluster"
+    },
+    "dailyCommitterPattern": {
+      "locationBehavior": "Consistent geographic coverage with regular time blocks",
+      "riskAssessment": "LOW - Normal field operation pattern",
+      "expectation": "Location should move between customer locations",
+      "tracking": "Regular 5-15 minute intervals during work hours"
+    },
+    "weeklySpecialistPattern": {
+      "locationBehavior": "Focused travel between specific customer locations",
+      "riskAssessment": "LOW - Scheduled work pattern",
+      "expectation": "Larger geographic gaps between visits",
+      "tracking": "Sparse but continuous tracking during field hours"
+    }
+  },
+  "realTimeLocationValidation": {
+    "onCallEntry": [
+      "Check if agent location matches claimed customer location (< 5km)",
+      "Verify call timestamp is within ± 30 minutes of nearest GPS point",
+      "Check for impossible travel since last call",
+      "Validate if tracking was active during claimed call time"
+    ],
+    "onResponseEntry": [
+      "Verify response is logically consistent with call outcome",
+      "Cross-reference with agent's location history",
+      "Check for copy-paste patterns (same response from same location)",
+      "Flag if multiple identical responses entered from stationary location"
+    ],
+    "fraudScoreAdjustment": [
+      "Impossible travel: +35 points",
+      "Disabled tracking during work: +15 points",
+      "Response entered from non-work location: +10 points",
+      "Batch entry pattern detected: +20 points",
+      "Location matches customer area: -5 points (confidence boost)"
+    ]
+  },
+  "performanceMetricsWithLocation": {
+    "fieldCoverage": {
+      "description": "Geographic area covered by agent",
+      "calculation": "Haversine area of GPS bounds",
+      "benchmark": "Cairo agents: 20-100 km², Alexandria: 15-50 km²"
+    },
+    "distanceTraveled": {
+      "description": "Total km driven during work day",
+      "calculation": "Sum of Haversine distances between consecutive GPS points",
+      "benchmark": "Cairo: 20-80 km/day, Alexandria: 15-60 km/day"
+    },
+    "locationAccuracy": {
+      "description": "How well CRM entries match actual field location",
+      "calculation": "% of entries within 5km of GPS location",
+      "benchmark": "> 85% for field agents, > 70% for new agents"
+    },
+    "workLocationConsistency": {
+      "description": "Percentage of claimed work done from expected work area",
+      "calculation": "% of entries with GPS within service area",
+      "benchmark": "> 90% expected"
+    }
+  },
+  "fraudDetectionWorkflow": {
+    "step1_logicalCheck": "Validate CRM field consistency (Wrong Number + response?)",
+    "step2_locationCheck": "Check if agent was even in claimed area (GPS)",
+    "step3_behaviorCheck": "Look for copy-paste, batch patterns, stationary fraud",
+    "step4_contextCheck": "Time of day, day type, agent history",
+    "step5_geofenceCheck": "Is call location within agent's service area?",
+    "step6_travelCheck": "Can agent physically reach between claimed locations?",
+    "recommendation": "If any step fails, flag entry for review before accepting"
+  },
+  "integrationPoints": {
+    "globalLocationContext": "Provides live GPS tracking data (liveTrackingPoints array)",
+    "crmResponseEngine": "Adds location fraud score to existing 0-100 scale",
+    "validator_component": "Displays location inconsistencies in fraud findings",
+    "leaderboard": "Location metrics (coverage, distance) shown in agent profiles"
+  }
+}

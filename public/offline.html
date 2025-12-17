@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline - Sales Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .offline-container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      padding: 40px 30px;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .offline-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.8;
+    }
+
+    h1 {
+      color: #333;
+      font-size: 28px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .status-text {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .offline-features {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .offline-features h3 {
+      color: #333;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .offline-features ul {
+      list-style: none;
+    }
+
+    .offline-features li {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 8px;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .offline-features li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-retry {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-retry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-home {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-home:hover {
+      background: #e0e0e0;
+    }
+
+    .connection-status {
+      font-size: 13px;
+      color: #999;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+
+    .status-indicator.offline {
+      background: #e74c3c;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .cached-data {
+      font-size: 12px;
+      color: #999;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .offline-container {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .offline-icon {
+        font-size: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-container">
+    <div class="offline-icon">📡</div>
+    
+    <h1>You're Offline</h1>
+    
+    <p class="status-text">
+      It looks like you've lost your internet connection. Don't worry, you can still access cached content.
+    </p>
+
+    <div class="offline-features">
+      <h3>What You Can Do</h3>
+      <ul>
+        <li>View previously loaded pages and data</li>
+        <li>Check cached customer information</li>
+        <li>Review route history and maps</li>
+        <li>Access offline analytics</li>
+      </ul>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn-retry" onclick="retryConnection()">Try Again</button>
+      <button class="btn-home" onclick="goHome()">Go to Home</button>
+    </div>
+
+    <div class="connection-status">
+      <span class="status-indicator offline"></span>
+      <span id="connection-text">No internet connection</span>
+    </div>
+
+    <div class="cached-data">
+      <p>💾 Your data has been cached for offline access</p>
+      <p style="margin-top: 8px; color: #ccc;">Last sync: <span id="last-sync">Just now</span></p>
+    </div>
+  </div>
+
+  <script>
+    // Monitor connection status
+    window.addEventListener('online', () => {
+      document.getElementById('connection-text').textContent = 'Back online!';
+      document.querySelector('.status-indicator').classList.remove('offline');
+      setTimeout(() => {
+        location.reload();
+      }, 1500);
+    });
+
+    window.addEventListener('offline', () => {
+      document.getElementById('connection-text').textContent = 'Still offline';
+      document.querySelector('.status-indicator').classList.add('offline');
+    });
+
+    function retryConnection() {
+      // Try to reload the page
+      location.reload();
+    }
+
+    function goHome() {
+      // Navigate to home page
+      window.location.href = '/';
+    }
+
+    // Update last sync time
+    const lastSync = localStorage.getItem('lastSyncTime');
+    if (lastSync) {
+      const syncDate = new Date(parseInt(lastSync));
+      const now = new Date();
+      const diffMs = now - syncDate;
+      const diffMins = Math.floor(diffMs / 60000);
+      
+      let timeText = 'Just now';
+      if (diffMins > 1) {
+        timeText = `${diffMins} minute${diffMins > 1 ? 's' : ''} ago`;
+      } else if (diffMs > 30000) {
+        timeText = 'Less than a minute ago';
+      }
+      
+      document.getElementById('last-sync').textContent = timeText;
+    }
+
+    // Set current online status
+    if (!navigator.onLine) {
+      document.querySelector('.status-indicator').classList.add('offline');
+    }
+  </script>
+</body>
+</html>

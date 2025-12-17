@@ -1,0 +1,356 @@
+/* ============================================
+   MOBILE-FIRST ANIMATED KPI TREND CHART
+   Modern, responsive, touch-friendly design
+   ============================================ */
+
+/* Base Mobile Styles - 320px and up */
+.kpi-trend-chart-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 0.875rem;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 2px 8px rgba(99, 78, 155, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.kpi-trend-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(99, 78, 155, 0.1);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kpi-trend-chart-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+}
+
+.kpi-trend-chart-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.kpi-trend-chart-controls button {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.75rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.kpi-trend-chart-controls button:active {
+  transform: scale(0.95);
+}
+
+.kpi-trend-chart-controls .btn-play {
+  background: linear-gradient(135deg, rgb(16, 185, 129) 0%, rgb(5, 150, 105) 100%);
+  color: white;
+}
+
+.kpi-trend-chart-controls .btn-pause {
+  background: linear-gradient(135deg, rgb(239, 68, 68) 0%, rgb(220, 38, 38) 100%);
+  color: white;
+}
+
+.kpi-trend-chart-controls .btn-reset {
+  background: rgba(99, 78, 155, 0.1);
+  color: #634e9b;
+}
+
+.kpi-trend-chart-body {
+  padding: 0.5rem 0;
+}
+
+.kpi-trend-chart-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.kpi-trend-chart-control-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.kpi-trend-chart-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kpi-trend-chart-kpi-button {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(99, 78, 155, 0.2);
+  background: #fff;
+  color: #634e9b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.kpi-trend-chart-kpi-button:active {
+  transform: scale(0.95);
+}
+
+.kpi-trend-chart-kpi-button.active {
+  background: linear-gradient(135deg, rgb(99, 78, 155) 0%, rgb(139, 123, 184) 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.kpi-trend-chart-kpi-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kpi-trend-chart-user-selection {
+  margin-bottom: 0.75rem;
+}
+
+.kpi-trend-chart-user-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kpi-trend-chart-user-button {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(99, 78, 155, 0.2);
+  background: #fff;
+  color: #634e9b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.kpi-trend-chart-user-button:active {
+  transform: scale(0.95);
+}
+
+.kpi-trend-chart-user-button.active {
+  background: linear-gradient(135deg, rgb(99, 78, 155) 0%, rgb(139, 123, 184) 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.kpi-trend-chart-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.kpi-trend-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.kpi-trend-chart-empty-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.5;
+}
+
+.kpi-trend-chart-empty-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-trend-chart-empty-text {
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.kpi-trend-chart-insights {
+  margin-top: 0.75rem;
+}
+
+.kpi-trend-chart-insight-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 0.875rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.kpi-trend-chart-insight-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kpi-trend-chart-insight-item {
+  background: white;
+  border-radius: 8px;
+  padding: 0.75rem;
+  border: 1px solid #e9ecef;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-trend-chart-insight-item:last-child {
+  margin-bottom: 0;
+}
+
+.kpi-trend-chart-insight-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.kpi-trend-chart-insight-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgb(99, 78, 155);
+  flex-shrink: 0;
+}
+
+.kpi-trend-chart-insight-name {
+  font-weight: 600;
+  color: #1a202c;
+  font-size: 0.85rem;
+}
+
+.kpi-trend-chart-insight-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.kpi-trend-chart-insight-stat {
+  text-align: center;
+  padding: 0.5rem;
+  background: rgba(99, 78, 155, 0.05);
+  border-radius: 6px;
+}
+
+.kpi-trend-chart-insight-stat-value {
+  font-size: 1rem;
+  font-weight: 800;
+  color: rgb(99, 78, 155);
+  margin-bottom: 0.25rem;
+}
+
+.kpi-trend-chart-insight-stat-label {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+/* Tablet Styles - 768px and up */
+@media (min-width: 768px) {
+  .kpi-trend-chart-card {
+    padding: 1rem;
+  }
+
+  .kpi-trend-chart-title {
+    font-size: 1rem;
+  }
+
+  .kpi-trend-chart-control-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .kpi-trend-chart-control-group > div {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .kpi-trend-chart-canvas-container {
+    height: 400px;
+    padding: 1rem;
+  }
+
+  .kpi-trend-chart-insight-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Desktop Styles - 1024px and up */
+@media (min-width: 1024px) {
+  .kpi-trend-chart-card {
+    padding: 1.25rem;
+  }
+
+  .kpi-trend-chart-title {
+    font-size: 1.125rem;
+  }
+
+  .kpi-trend-chart-canvas-container {
+    height: 500px;
+    padding: 1.25rem;
+  }
+
+  .kpi-trend-chart-controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 78, 155, 0.2);
+  }
+
+  .kpi-trend-chart-kpi-button:hover {
+    background: rgba(99, 78, 155, 0.1);
+  }
+
+  .kpi-trend-chart-kpi-button.active:hover {
+    background: linear-gradient(135deg, rgb(99, 78, 155) 0%, rgb(139, 123, 184) 100%);
+  }
+
+  .kpi-trend-chart-user-button:hover {
+    background: rgba(99, 78, 155, 0.1);
+  }
+
+  .kpi-trend-chart-user-button.active:hover {
+    background: linear-gradient(135deg, rgb(99, 78, 155) 0%, rgb(139, 123, 184) 100%);
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .kpi-trend-chart-controls button:hover,
+  .kpi-trend-chart-kpi-button:hover,
+  .kpi-trend-chart-user-button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+

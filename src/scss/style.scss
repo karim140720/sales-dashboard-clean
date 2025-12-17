@@ -1,0 +1,1204 @@
+@use "@coreui/coreui/scss/coreui" as * with ( 
+  $enable-deprecation-messages: false,
+);
+@use "@coreui/chartjs/scss/coreui-chartjs";
+@use "../styles/design-system.scss";
+
+// --- Reporting Table Styles (moved from Reporting.scss) ---
+.reporting-tabs .nav-link.bookmark {
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #f8f9fa;
+  margin-right: 0.5rem;
+  font-weight: 500;
+  color: #4f5d73;
+  transition: background 0.2s, color 0.2s;
+}
+.container-lg.px-4 {
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+// ============================================
+// SIDEBAR CONSISTENCY IMPROVEMENTS
+// ============================================
+.sidebar-overlay {
+  transition: width var(--transition-base) !important;
+  will-change: width;
+  
+  // Ensure smooth transitions
+  * {
+    transition: opacity var(--transition-base), transform var(--transition-base);
+  }
+  
+  // Consistent logo sizing
+  img {
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+  }
+}
+
+// Sidebar navigation items consistency
+.sidebar-nav-item,
+.nav-item {
+  border-radius: var(--radius-md);
+  margin: var(--spacing-1) var(--spacing-2);
+  transition: all var(--transition-base);
+  
+  .nav-link {
+    border-radius: var(--radius-md);
+    padding: var(--spacing-3) var(--spacing-4);
+    color: var(--color-text-secondary);
+    transition: all var(--transition-base);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    
+    &:hover {
+      background: var(--color-gray-100);
+      color: var(--color-primary);
+      transform: translateX(4px);
+    }
+    
+    &.active {
+      background: var(--color-primary-gradient);
+      color: var(--color-text-inverse);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+}
+
+// ============================================
+// HEADER CONSISTENCY IMPROVEMENTS
+// ============================================
+.c-header {
+  transition: left var(--transition-base), width var(--transition-base) !important;
+  will-change: left, width;
+}
+
+// ============================================
+// BODY CONTENT CONSISTENCY
+// ============================================
+.main-content-area {
+  transition: margin-left var(--transition-base) !important;
+  will-change: margin-left;
+}
+
+.app-content-container {
+  padding-top: var(--spacing-4);
+  padding-bottom: var(--spacing-6);
+  min-height: calc(100vh - 200px); // Account for header and footer
+}
+
+// ============================================
+// FOOTER CONSISTENCY
+// ============================================
+.c-footer {
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border-light);
+  padding: var(--spacing-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+// ============================================
+// BREADCRUMB CONSISTENCY
+// ============================================
+.breadcrumb,
+.c-breadcrumb {
+  background: transparent;
+  padding: var(--spacing-2) 0;
+  margin-bottom: var(--spacing-4);
+  
+  .breadcrumb-item,
+  .c-breadcrumb-item {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    
+    &.active {
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-semibold);
+    }
+    
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+      
+      &:hover {
+        color: var(--color-primary-dark);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// ============================================
+// BOTTOM NAV CONSISTENCY
+
+// ============================================
+// SPINNER/LOADING CONSISTENCY
+// ============================================
+.spinner-border,
+.c-spinner {
+  border-width: 3px;
+  animation: spinner-border 0.75s linear infinite;
+  
+  &.spinner-border-sm,
+  &.c-spinner-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 2px;
+  }
+  
+  &.text-primary {
+    border-color: var(--color-primary);
+    border-right-color: transparent;
+  }
+}
+
+@keyframes spinner-border {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ============================================
+// PAGINATION CONSISTENCY
+// ============================================
+.pagination,
+.c-pagination {
+  .page-item,
+  .c-pagination-item {
+    .page-link,
+    .c-pagination-link {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border-light);
+      color: var(--color-text-primary);
+      padding: var(--spacing-2) var(--spacing-3);
+      margin: 0 var(--spacing-1);
+      transition: all var(--transition-fast);
+      
+      &:hover {
+        background: var(--color-gray-100);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+      }
+      
+      &.active {
+        background: var(--color-primary-gradient);
+        color: var(--color-text-inverse);
+        border-color: var(--color-primary);
+      }
+    }
+  }
+}
+
+// ============================================
+// TABLE CONSISTENCY IMPROVEMENTS
+// ============================================
+.table,
+.ctable {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  width: 100%;
+  
+  thead,
+  .ctable-head {
+    background: var(--color-primary-gradient);
+    color: var(--color-text-inverse);
+    
+    th,
+    .ctable-headercell {
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-inverse);
+      border: none;
+      padding: var(--spacing-4);
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+  
+  tbody,
+  .ctable-body {
+    tr,
+    .ctable-row {
+      border-bottom: 1px solid var(--color-border-light);
+      transition: background var(--transition-fast);
+      
+      &:hover {
+        background: var(--color-gray-50);
+      }
+      
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+    
+    td,
+    .ctable-datacell {
+      padding: var(--spacing-4);
+      color: var(--color-text-primary);
+      font-size: var(--font-size-base);
+    }
+  }
+  
+  // Striped rows
+  &.table-striped {
+    tbody tr:nth-of-type(odd) {
+      background: var(--color-gray-50);
+    }
+  }
+}
+
+// ============================================
+// MODAL CONSISTENCY IMPROVEMENTS
+// ============================================
+.modal,
+.c-modal {
+  .modal-content,
+  .c-modal-content {
+    border-radius: var(--radius-xl);
+    border: none;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+  }
+  
+  .modal-header,
+  .c-modal-header {
+    background: var(--color-primary-gradient);
+    color: var(--color-text-inverse);
+    border: none;
+    padding: var(--spacing-5);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    
+    .modal-title,
+    .c-modal-title {
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-xl);
+      color: var(--color-text-inverse);
+    }
+  }
+  
+  .modal-body,
+  .c-modal-body {
+    padding: var(--spacing-6);
+    background: var(--color-bg-secondary);
+  }
+  
+  .modal-footer,
+  .c-modal-footer {
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border-light);
+    padding: var(--spacing-5);
+    gap: var(--spacing-3);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+}
+
+// ============================================
+// BUTTON CONSISTENCY IMPROVEMENTS
+// ============================================
+.btn,
+.c-btn {
+  border-radius: var(--radius-lg);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--spacing-3) var(--spacing-5);
+  transition: all var(--transition-base);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  // Primary button
+  &.btn-primary,
+  &.c-btn-primary {
+    background: var(--color-primary-gradient);
+    color: var(--color-text-inverse);
+    box-shadow: var(--shadow-primary);
+    
+    &:hover:not(:disabled) {
+      box-shadow: var(--shadow-primary-lg);
+    }
+  }
+  
+  // Secondary button
+  &.btn-secondary,
+  &.c-btn-secondary {
+    background: var(--color-gray-100);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border-medium);
+    
+    &:hover:not(:disabled) {
+      background: var(--color-gray-200);
+    }
+  }
+  
+  // Success button
+  &.btn-success,
+  &.c-btn-success {
+    background: linear-gradient(135deg, var(--color-success) 0%, var(--color-success-dark) 100%);
+    color: var(--color-text-inverse);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  }
+  
+  // Danger button
+  &.btn-danger,
+  &.c-btn-danger {
+    background: linear-gradient(135deg, var(--color-danger) 0%, var(--color-danger-dark) 100%);
+    color: var(--color-text-inverse);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  }
+}
+
+// ============================================
+// BADGE CONSISTENCY IMPROVEMENTS
+// ============================================
+.badge,
+.c-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  
+  &.badge-primary,
+  &.c-badge-primary {
+    background: var(--color-primary-gradient);
+    color: var(--color-text-inverse);
+  }
+  
+  &.badge-success,
+  &.c-badge-success {
+    background: var(--color-success);
+    color: var(--color-text-inverse);
+  }
+  
+  &.badge-danger,
+  &.c-badge-danger {
+    background: var(--color-danger);
+    color: var(--color-text-inverse);
+  }
+  
+  &.badge-warning,
+  &.c-badge-warning {
+    background: var(--color-warning);
+    color: var(--color-text-inverse);
+  }
+  
+  &.badge-info,
+  &.c-badge-info {
+    background: var(--color-info);
+    color: var(--color-text-inverse);
+  }
+}
+
+// ============================================
+// CARD CONSISTENCY IMPROVEMENTS
+// ============================================
+.card,
+.c-card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-md);
+  background: var(--color-bg-primary);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  
+  &:hover {
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .card-header,
+  .c-card-header {
+    background: var(--color-primary-gradient);
+    color: var(--color-text-inverse);
+    border: none;
+    padding: var(--spacing-5);
+    font-weight: var(--font-weight-bold);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+  
+  .card-body,
+  .c-card-body {
+    padding: var(--spacing-6);
+  }
+  
+  .card-footer,
+  .c-card-footer {
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border-light);
+    padding: var(--spacing-4) var(--spacing-6);
+  }
+}
+
+// ============================================
+// ALERT CONSISTENCY IMPROVEMENTS
+// ============================================
+.alert,
+.c-alert {
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4);
+  border: none;
+  font-size: var(--font-size-base);
+  
+  &.alert-success,
+  &.c-alert-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--color-success-dark);
+    border-left: 4px solid var(--color-success);
+  }
+  
+  &.alert-danger,
+  &.c-alert-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-danger-dark);
+    border-left: 4px solid var(--color-danger);
+  }
+  
+  &.alert-warning,
+  &.c-alert-warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--color-warning-dark);
+    border-left: 4px solid var(--color-warning);
+  }
+  
+  &.alert-info,
+  &.c-alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--color-info-dark);
+    border-left: 4px solid var(--color-info);
+  }
+}
+
+// ============================================
+// FORM CONSISTENCY IMPROVEMENTS
+// ============================================
+.form-control,
+.form-select,
+.c-form-control,
+.c-form-select {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  padding: var(--spacing-3) var(--spacing-4);
+  font-size: var(--font-size-base);
+  transition: all var(--transition-base);
+  background: var(--color-bg-primary);
+  
+  &:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(99, 78, 155, 0.25);
+    outline: none;
+  }
+  
+  &::placeholder {
+    color: var(--color-text-tertiary);
+  }
+  
+  &:disabled {
+    background: var(--color-gray-100);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.form-label,
+.c-form-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+  font-size: var(--font-size-sm);
+}
+
+// Textarea consistency
+.form-control[type="textarea"],
+textarea.form-control,
+.c-form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+// Responsive container adjustments - Mobile First
+@media (max-width: 991px) {
+  .container-fluid,
+  .container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .main-content-container {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  // Ensure tables are scrollable on mobile
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+  }
+
+  // Better touch targets on mobile
+  button, .btn, a.btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.75rem 1rem;
+  }
+
+  // Prevent text size adjustment on iOS
+  input, textarea, select {
+    font-size: 16px !important; // Prevents zoom on iOS
+  }
+
+  // Form mobile improvements
+  .form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-control, .form-select {
+    padding: 0.75rem;
+    font-size: 16px; // Prevents iOS zoom
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: #634e9b;
+    box-shadow: 0 0 0 0.2rem rgba(99, 78, 155, 0.25);
+  }
+
+  // Stack form columns on mobile
+  .row.g-3 > [class*='col-'] {
+    margin-bottom: 1rem;
+  }
+}
+
+// Extra small devices (phones < 480px)
+@media (max-width: 480px) {
+  .container-fluid,
+  .container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .main-content-container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  // Smaller form elements on very small screens
+  .form-control, .form-select {
+    padding: 0.625rem;
+    font-size: 16px;
+  }
+
+  .form-label {
+    font-size: 0.8rem;
+  }
+
+  // Buttons full width on mobile
+  .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .btn:last-child {
+    margin-bottom: 0;
+  }
+}
+@media (min-width: 1000px) {
+    div.container.mt-4{
+        max-width: 1600px;
+    }
+}
+.reporting-tabs .nav-link.bookmark.active {
+  background: #321fdb;
+  color: #fff;
+  font-weight: 700;
+}
+
+.reporting-table th, .reporting-table td {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.reporting-table .badge-success {
+  background: #2eb85c;
+}
+
+.reporting-table .badge-danger {
+  background: #e55353;
+}
+
+body {
+  background-color: var(--cui-tertiary-bg);
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+// Main content container for consistent centering and padding
+.main-content-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+// Center headers and section titles
+.section-header, .main-title, .customers-title, .dashboard-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+// Table alignment and spacing
+.table-responsive, .customers-table, .dashboard-table {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 100%;
+}
+.sidebar-fixed:not(.sidebar-end), .sidebar-narrow-unfoldable:not(.sidebar-end), .sidebar-overlaid:not(.sidebar-end) {
+  box-shadow: rgba(0, 0, 0, 0.2) 0px 0px 5px
+}
+
+.ctable th, .ctable td, .ctable-headercell, .ctable-datacell {
+  text-align: center;
+  vertical-align: middle;
+}
+
+// Flex utility for action buttons
+.action-btn-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// Modern Sidebar Styles
+.nav-sidebar {
+  .nav-item {
+    &:hover {
+      background-color: rgba(99, 78, 155, 0.1) !important;
+      transform: translateX(4px);
+    }
+
+    &.active {
+      background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%) !important;
+      box-shadow: 0 4px 15px rgba(99, 78, 155, 0.3);
+      transform: translateX(2px);
+    }
+  }
+
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: inherit;
+  }
+
+  .nav-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .nav-group {
+    .nav-group-header {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6c757d;
+
+      &:hover {
+        background-color: rgba(108, 117, 125, 0.1) !important;
+        color: #495057 !important;
+      }
+
+      .bi-chevron-down {
+        font-size: 0.8rem;
+        transition: transform 0.3s ease;
+      }
+
+      &[aria-expanded="true"] .bi-chevron-down {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+}
+
+// Improved sidebar responsive behavior
+.sidebar-overlay {
+  @media (max-width: 991px) {
+    flex-shrink: 0 !important;
+    
+    &.slide-out {
+      width: 0 !important;
+      min-width: 0 !important;
+      max-width: 0 !important;
+      overflow: hidden;
+      border: none;
+      padding: 0;
+    }
+    
+    &.slide-in {
+      width: 280px !important;
+    }
+  }
+
+  @media (min-width: 992px) {
+    position: fixed !important;
+    z-index: 1030 !important;
+    
+    &.slide-out {
+      transform: translateX(-100%) !important;
+    }
+    
+    &.slide-in {
+      transform: translateX(0%) !important;
+    }
+  }
+}
+
+// Custom scrollbar for sidebar
+.nav-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nav-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(99, 78, 155, 0.3);
+  border-radius: 2px;
+}
+
+.nav-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 78, 155, 0.5);
+}
+
+// Hover effects
+.hover-bg-light:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+// Transition utilities
+.transition-all {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.duration-200 {
+  transition-duration: 200ms;
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+// Custom z-index utilities
+.z-index-1020 {
+  z-index: 1020;
+}
+
+.z-index-1030 {
+  z-index: 1030;
+}
+
+// Ensure content doesn't overflow into sidebar area
+.main-content-area {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+// Responsive layout adjustments
+@media (min-width: 992px) {
+  .wrapper {
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    // Use the CSS variable for margin-left on desktop only
+    margin-left: var(--sidebar-margin, 0px) !important;
+  }
+
+  .wrapper.sidebar-expanded {
+    margin-left: var(--sidebar-margin, 0px) !important;
+  }
+
+  // Hide bottom navigation on desktop
+  .app-bottom-nav {
+    display: none !important;
+  }
+}
+
+@media (max-width: 991px) {
+  // On mobile, don't apply margin-left - sidebar pushes content naturally via flexbox
+  .wrapper {
+    margin-left: 0 !important;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // Hide desktop sidebar toggle on mobile
+  .d-none.d-lg-flex {
+    display: none !important;
+  }
+
+  // Ensure main content takes full width on mobile
+  .main-content-area {
+    width: 100%;
+  }
+}
+
+// Prevent content overflow
+body {
+  overflow-x: hidden;
+  position: relative;
+}
+
+.main-content-container {
+  width: 100%;
+  max-width: 100%;
+}
+.wrapper.d-flex.flex-column.min-vh-100 {
+  width: 100% !important;
+  max-width: 100% !important;
+  position: relative;
+  z-index: 1;
+}
+
+.wrapper {
+  width: 100%;
+  padding-inline: var(--cui-sidebar-occupy-start, 0) var(--cui-sidebar-occupy-end, 0);
+  will-change: auto;
+  @include transition(padding .15s);
+  min-height: calc(100vh - 56px) !important; // Subtract bottom nav height
+  overflow: visible !important;
+}
+
+.sidebar-header{
+padding: 0;
+
+}
+
+.header > .container-fluid,
+.sidebar-header {
+  min-height: calc(4rem + 1px); // stylelint-disable-line function-disallowed-list
+}
+
+.sidebar-brand-full {
+  margin-left: 3px;
+}
+
+.sidebar-header {
+  .nav-underline-border {
+    --cui-nav-underline-border-link-padding-x: 1rem;
+    --cui-nav-underline-border-gap: 0;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: calc(4rem + 1px); // stylelint-disable-line function-disallowed-list
+  }
+}
+
+.sidebar-toggler {
+  margin-inline-start: auto;
+}
+
+.sidebar-narrow,
+.sidebar-narrow-unfoldable:not(:hover) {
+  .sidebar-toggler {
+    margin-inline-end: auto;
+  }
+}
+
+.header > .container-fluid + .container-fluid {
+  min-height: 3rem;
+}
+
+.footer {
+  min-height: calc(3rem + 1px); // stylelint-disable-line function-disallowed-list
+}
+
+@include color-mode(dark) {
+  body {
+    background-color: var(--cui-dark-bg-subtle);
+  }
+
+  .footer {
+    --cui-footer-bg: var(--cui-body-bg);
+  }
+}
+.date-range-box input[type="date"]:focus {
+  border-color: #321fdb;
+  box-shadow: 0 0 0 0.2rem rgba(50,31,219,.1);
+}
+.date-range-box .form-control {
+  border-radius: 0.375rem;
+}
+
+// Ensure bottom navigation stays visible on all pages
+body {
+  padding-bottom: 56px !important; // Add padding to prevent content from being hidden behind bottom nav
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+// Mobile-specific bottom navigation adjustments
+@media (max-width: 991px) {
+  body {
+    padding-bottom: 56px !important;
+  }
+
+  .wrapper {
+    padding-bottom: 56px !important;
+  }
+
+  .main-content-area {
+    padding-bottom: 56px !important;
+  }
+
+  // Ensure content doesn't get clipped by bottom nav
+  .body {
+    padding-bottom: 56px !important;
+  }
+}
+
+// Mobile viewport fixes
+html {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+// RTL Support for Help Center pages only
+body[dir="rtl"] {
+  font-family: 'Segoe UI', 'Noto Sans Arabic', 'Arial Unicode MS', sans-serif !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+body[dir="rtl"] * {
+  text-align: right !important;
+}
+
+body[dir="rtl"] .text-center {
+  text-align: center !important;
+}
+
+body[dir="rtl"] .text-start {
+  text-align: right !important;
+}
+
+body[dir="rtl"] .text-end {
+  text-align: left !important;
+}
+
+// Ensure help center pages get proper RTL support
+.help-center-container[dir="rtl"],
+.help-page-container[dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+.help-center-container[dir="rtl"] *,
+.help-page-container[dir="rtl"] * {
+  text-align: right !important;
+}
+
+// Override any global LTR styles for help pages
+[dir="rtl"] .me-1, [dir="rtl"] .me-2, [dir="rtl"] .me-3, [dir="rtl"] .me-4, [dir="rtl"] .me-5 {
+  margin-right: 0 !important;
+  margin-left: 0.25rem !important;
+}
+
+[dir="rtl"] .me-1 { margin-left: 0.25rem !important; }
+[dir="rtl"] .me-2 { margin-left: 0.5rem !important; }
+[dir="rtl"] .me-3 { margin-left: 1rem !important; }
+[dir="rtl"] .me-4 { margin-left: 1.5rem !important; }
+[dir="rtl"] .me-5 { margin-left: 3rem !important; }
+
+[dir="rtl"] .ms-1, [dir="rtl"] .ms-2, [dir="rtl"] .ms-3, [dir="rtl"] .ms-4, [dir="rtl"] .ms-5 {
+  margin-left: 0 !important;
+  margin-right: 0.25rem !important;
+}
+
+[dir="rtl"] .ms-1 { margin-right: 0.25rem !important; }
+[dir="rtl"] .ms-2 { margin-right: 0.5rem !important; }
+[dir="rtl"] .ms-3 { margin-right: 1rem !important; }
+[dir="rtl"] .ms-4 { margin-right: 1.5rem !important; }
+[dir="rtl"] .ms-5 { margin-right: 3rem !important; }
+
+[dir="rtl"] .me-auto {
+  margin-right: 0 !important;
+  margin-left: auto !important;
+}
+
+[dir="rtl"] .ms-auto {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+// RTL Flexbox adjustments
+[dir="rtl"] .d-flex {
+  direction: rtl;
+}
+
+[dir="rtl"] .justify-content-start {
+  justify-content: flex-end !important;
+}
+
+[dir="rtl"] .justify-content-end {
+  justify-content: flex-start !important;
+}
+
+// RTL specific help page styles
+[dir="rtl"] .help-center-container .search-icon {
+  right: auto !important;
+  left: 1.5rem !important;
+}
+
+[dir="rtl"] .help-search-input {
+  padding-right: 1.5rem !important;
+  padding-left: 3rem !important;
+}
+
+// RTL Animation fixes
+[dir="rtl"] .slide-in {
+  animation: slideInRTL 0.3s ease-out;
+}
+
+@keyframes slideInRTL {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Prevent zoom on mobile
+@media screen and (max-width: 768px) {
+  body, html {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+  
+  .wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+// Fix for Orders page specifically - ensure no overflow issues
+.orders-table-section {
+  overflow: visible !important;
+}
+
+// Fix Bootstrap table-responsive issues with bottom navigation
+.table-responsive {
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+// Ensure Orders page content does not interfere with bottom nav
+.ccard {
+  margin-bottom: 60px !important; // Add extra margin to prevent overlap with bottom nav
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+// Specific fix for Orders page
+.orders-page {
+  padding-bottom: 60px !important;
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+// Fix for any container that might interfere
+.container-fluid, .container {
+  overflow: visible !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+// Fix CoreUI container classes
+.c-container {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow: visible !important;
+  padding-bottom: 60px !important;
+}
+
+// Fix the body flex container
+.body {
+  overflow: visible !important;
+  padding-bottom: 60px !important;
+}
+
+// Ensure the main content does not interfere with fixed bottom nav
+.wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+// Make sure the bottom nav is always on top
+.app-bottom-nav {
+  position: fixed !important;
+  z-index: 9999 !important;
+  transform: translateZ(0);
+  will-change: transform;
+}
+

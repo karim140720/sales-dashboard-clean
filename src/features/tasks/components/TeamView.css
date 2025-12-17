@@ -1,0 +1,333 @@
+/* Team View Styles */
+.team-view {
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.team-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 
+    0 8px 32px rgba(99, 78, 155, 0.08),
+    0 2px 8px rgba(99, 78, 155, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.team-header-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.team-header-icon {
+  width: 48px;
+  height: 48px;
+  color: #634e9b;
+}
+
+.team-header-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0;
+}
+
+.team-header-subtitle {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin: 0.25rem 0 0 0;
+}
+
+/* Team Member Card */
+.team-member-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 
+    0 8px 32px rgba(99, 78, 155, 0.08),
+    0 2px 8px rgba(99, 78, 155, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-left: 4px solid #634e9b;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-member-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 12px 40px rgba(99, 78, 155, 0.15),
+    0 4px 16px rgba(99, 78, 155, 0.1);
+}
+
+.team-member-card.expanded {
+  border-left-width: 6px;
+}
+
+.team-member-info-btn {
+  transition: all 0.2s ease;
+}
+
+.team-member-info-btn:hover {
+  transform: scale(1.1);
+  color: #8b7bb8 !important;
+}
+
+/* Bio Section */
+.team-member-bio {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(99, 78, 155, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+}
+
+.bio-item {
+  margin-bottom: 1rem;
+}
+
+.bio-item:last-child {
+  margin-bottom: 0;
+}
+
+.bio-item strong {
+  display: block;
+  font-size: 0.875rem;
+  color: #634e9b;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bio-item p {
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.bio-item ul {
+  margin: 0.5rem 0 0 0;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.bio-item li {
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 0.25rem;
+}
+
+.team-member-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(99, 78, 155, 0.1);
+}
+
+.team-member-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(99, 78, 155, 0.3);
+}
+
+.team-member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.team-member-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 0.25rem 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-member-position {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-member-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.team-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.team-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.team-stat-label svg {
+  width: 16px;
+  height: 16px;
+}
+
+.team-stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1a202c;
+}
+
+.team-stat-value.open {
+  color: #3b82f6;
+}
+
+.team-stat-value.completed {
+  color: #10b981;
+}
+
+.team-stat-value.late {
+  color: #ef4444;
+}
+
+.team-member-progress {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(99, 78, 155, 0.1);
+}
+
+.team-progress-bar {
+  height: 8px;
+  background: rgba(99, 78, 155, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.team-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.team-progress-text {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Empty State */
+.team-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: 20px;
+  box-shadow: 
+    0 8px 32px rgba(99, 78, 155, 0.08),
+    0 2px 8px rgba(99, 78, 155, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.team-empty-state .spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(99, 78, 155, 0.1);
+  border-top-color: #634e9b;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.team-empty-state svg {
+  width: 64px;
+  height: 64px;
+  color: #94a3b8;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.team-empty-state p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .team-member-card {
+    padding: 1.25rem;
+  }
+
+  .team-member-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 1.125rem;
+  }
+
+  .team-member-name {
+    font-size: 1rem;
+  }
+
+  .team-stat-value {
+    font-size: 1.25rem;
+  }
+}
+

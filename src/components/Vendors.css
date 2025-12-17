@@ -1,0 +1,288 @@
+/* Vendor Management Styles */
+
+.vendors-page {
+  padding: 1rem;
+}
+
+.vendor-list-panel .list-header {
+  border-bottom: 1px solid #e9ecef;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.vendor-list {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.vendor-item {
+  border: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+}
+
+.vendor-item:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+}
+
+.vendor-item.selected {
+  border-color: #007bff;
+  background-color: #f8f9fa;
+}
+
+.vendor-item .vendor-info {
+  flex: 1;
+}
+
+.vendor-item .vendor-info h6 {
+  color: #495057;
+  font-weight: 600;
+}
+
+.vendor-item .vendor-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vendor-item .vendor-details span {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+.vendor-item .vendor-meta {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.vendor-item .vendor-meta small {
+  font-size: 0.75rem;
+}
+
+.vendor-item .vendor-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.vendor-item .vendor-description {
+  border-top: 1px solid #e9ecef;
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.vendor-card {
+  transition: all 0.2s ease;
+}
+
+.vendor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.vendor-card.selected {
+  border-color: #007bff;
+  background-color: #f8f9fa;
+}
+
+.vendor-details-content {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.vendor-details-content .card {
+  margin-bottom: 1rem;
+}
+
+.vendor-details-content .card:last-child {
+  margin-bottom: 0;
+}
+
+.vendor-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.vendor-stat-card {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e9ecef;
+}
+
+.vendor-stat-card .stat-number {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.vendor-stat-card .stat-label {
+  font-size: 0.875rem;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vendor-filters {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.vendor-filters .filter-group {
+  margin-bottom: 1rem;
+}
+
+.vendor-filters .filter-group:last-child {
+  margin-bottom: 0;
+}
+
+.vendor-filters .filter-group label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.vendor-search {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.vendor-search .search-input {
+  padding-left: 2.5rem;
+}
+
+.vendor-search .search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  z-index: 5;
+}
+
+.vendor-bulk-actions {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.vendor-bulk-actions .selected-count {
+  font-weight: 500;
+  color: #007bff;
+}
+
+.vendor-bulk-actions .bulk-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .vendor-item .vendor-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .vendor-item .vendor-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .vendor-card .vendor-actions {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .vendor-filters .filter-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .vendor-bulk-actions .bulk-buttons {
+    justify-content: center;
+  }
+}
+
+/* Status badges */
+.status-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.status-badge.visited {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.not-visited {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Plan badges */
+.plan-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+}
+
+.plan-badge.cost {
+  background-color: #cce7ff;
+  color: #004085;
+}
+
+.plan-badge.selling {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+/* Loading state */
+.vendor-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+
+.vendor-loading .spinner {
+  margin-bottom: 1rem;
+}
+
+/* Empty state */
+.vendor-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+}
+
+.vendor-empty .empty-icon {
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.vendor-empty .empty-title {
+  margin-bottom: 0.5rem;
+  color: #6c757d;
+}
+
+.vendor-empty .empty-subtitle {
+  color: #6c757d;
+  font-size: 0.875rem;
+}

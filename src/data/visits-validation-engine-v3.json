@@ -1,0 +1,380 @@
+{
+  "version": "3.0.0",
+  "description": "Deep Visits Validation Engine - Zero-gap analysis for field visits with behavioral pattern matching and real-time insights",
+  "metadata": {
+    "generated": "2025-12-08",
+    "dataSource": ["Visits.json (44,942 records)"],
+    "analysisType": "Visit-specific behavioral analysis",
+    "focusAreas": ["Repetition detection", "Pattern analysis", "Daily visit flow", "Suspicious sequences"],
+    "locationTracking": "100% GPS-based (live monitoring)",
+    "validationLevel": "ZERO-GAP - No defaults, every visit analyzed"
+  },
+  "visitValidationRules": {
+    "responseCompleteness": {
+      "description": "Every visit must have complete response data, no defaults allowed",
+      "requiredFields": ["VisitResult", "VisitNote", "VisitPhoto", "Duration"],
+      "severityIfMissing": "CRITICAL",
+      "scoring": {
+        "allFieldsFilled": 0,
+        "missingOne": 15,
+        "missingMultiple": 40,
+        "allMissing": 100
+      }
+    },
+    "visitRepetitionPattern": {
+      "description": "Detect suspicious repetition of same customer visits without progress",
+      "rules": [
+        {
+          "pattern": "Same customer visited 3+ times in 7 days",
+          "progressRequired": "At least 1 response change between visits",
+          "severityIfNoProgress": "HIGH",
+          "convictionRate": 0.75,
+          "fraudIndicator": "Padding visits (fake repeat visits)",
+          "points": 20
+        },
+        {
+          "pattern": "Same customer visited 2+ times same day",
+          "progressRequired": "Different visit result or extended notes",
+          "severityIfNoProgress": "MEDIUM",
+          "convictionRate": 0.65,
+          "fraudIndicator": "Multiple billing for same visit",
+          "points": 15
+        }
+      ]
+    },
+    "dailyVisitSequence": {
+      "description": "Analyze daily visit flow for artificial patterns",
+      "patterns": {
+        "repeatingSequence": {
+          "definition": "Same visit sequence repeated exactly (e.g., VisitResult 1→2→3, then 1→2→3, then 1→2→3)",
+          "likelihood": "COPY-PASTE fraud (batch entering visits)",
+          "severityLevel": "CRITICAL",
+          "points": 50,
+          "convictionRate": 0.95,
+          "detection": "Exact sequence match at time intervals that are too regular"
+        },
+        "identicalResults": {
+          "definition": "All visits in day have identical VisitResult",
+          "likelihood": "MEDIUM - possible but requires verification",
+          "severityLevel": "MEDIUM",
+          "points": 20,
+          "convictionRate": 0.6,
+          "context": "Check if agent worked in single-type zone (all Not Interested, etc.)"
+        },
+        "noProgression": {
+          "definition": "VisitResult doesn't change from start to end of day",
+          "likelihood": "LOW - but monitor if combined with other flags",
+          "severityLevel": "LOW",
+          "points": 8,
+          "context": "Only suspicious if repeated across multiple days"
+        }
+      }
+    },
+    "visitDurationAnalysis": {
+      "description": "Validate visit duration against location movement and note content",
+      "rules": [
+        {
+          "rule": "Duration < 30 seconds",
+          "assessment": "SUSPICIOUS - Insufficient time for real visit",
+          "points": 25,
+          "convictionRate": 0.85,
+          "exceptions": ["Cancelled before interaction", "Wrong address"]
+        },
+        {
+          "rule": "Duration 30sec - 2min",
+          "assessment": "NORMAL - Quick checkin/checkup",
+          "points": 0
+        },
+        {
+          "rule": "Duration 2-15min",
+          "assessment": "NORMAL - Standard business visit",
+          "points": 0
+        },
+        {
+          "rule": "Duration > 15min without detailed notes",
+          "assessment": "VERIFICATION NEEDED - Long visit should have detailed notes",
+          "points": 10,
+          "convictionRate": 0.5
+        }
+      ]
+    },
+    "visitNoteAnalysis": {
+      "description": "Analyze visit notes for authenticity and depth",
+      "indicators": {
+        "detailedNotes": {
+          "wordCount": "> 20 words",
+          "assessment": "GOOD - Detailed observation",
+          "points": -5,
+          "confidence": 0.9
+        },
+        "genericNotes": {
+          "examples": ["Customer met", "Discussed business", "Follow up needed"],
+          "wordCount": "< 10 words",
+          "assessment": "SUSPICIOUS - Too generic",
+          "points": 15,
+          "convictionRate": 0.7,
+          "flag": "Copy-paste notes"
+        },
+        "repetitiveNotes": {
+          "pattern": "Exact same note used 5+ times in week",
+          "assessment": "HIGH FRAUD - Copy-paste visits",
+          "points": 40,
+          "convictionRate": 0.95,
+          "examples": ["Copy-paste visit batch", "Template abuse"]
+        },
+        "noNotes": {
+          "assessment": "CRITICAL - No documentation",
+          "points": 30,
+          "convictionRate": 0.85,
+          "meaning": "Either fake visit or severe negligence"
+        }
+      }
+    },
+    "locationConsistency": {
+      "description": "Validate visit location against GPS tracking points",
+      "rules": [
+        {
+          "rule": "Visit claimed but no GPS point within 5min before/after",
+          "assessment": "CRITICAL - Location unverified",
+          "points": 35,
+          "convictionRate": 0.95
+        },
+        {
+          "rule": "GPS shows agent 5-20km from claimed location",
+          "assessment": "HIGH - Location mismatch",
+          "points": 30,
+          "convictionRate": 0.85,
+          "meaning": "Agent not where they claim to be"
+        },
+        {
+          "rule": "GPS shows agent 1-5km from claimed location",
+          "assessment": "MEDIUM - GPS drift or manual check-in",
+          "points": 10,
+          "convictionRate": 0.6
+        },
+        {
+          "rule": "GPS shows agent within 1km of claimed location",
+          "assessment": "VALID - Location verified",
+          "points": -10,
+          "confidence": 0.95
+        }
+      ]
+    },
+    "visitResultConsistency": {
+      "description": "Validate VisitResult against follow-up context",
+      "mappings": {
+        "Interested": {
+          "validFollowUps": ["Schedule meeting", "Send quote", "Call back", "Email info"],
+          "validNextVisits": ["Follow-up within 7 days expected"],
+          "redFlag": "If visited 3+ times with same result and no action taken",
+          "fraudIndicator": "Padding same state without progress"
+        },
+        "Not Interested": {
+          "validFollowUps": ["Archive", "No further action"],
+          "shouldNotRepeat": "Same customer should not be visited again within 30 days",
+          "redFlag": "Revisit Not Interested customer after 3 days",
+          "fraudIndicator": "Fake repeat visits"
+        },
+        "Pending": {
+          "validFollowUps": ["Waiting for customer response"],
+          "validNextVisits": ["Follow-up after 5-7 days"],
+          "redFlag": "If > 7 days without progression",
+          "fraudIndicator": "Abandoned follow-up"
+        },
+        "Cancelled": {
+          "meaning": "Visit didn't happen - should not count as billable",
+          "redFlag": "Multiple cancelled visits by same agent",
+          "fraudIndicator": "Fake visit entries"
+        }
+      }
+    },
+    "suspiciousPatterns": {
+      "dailyBatchPattern": {
+        "definition": "Identical sequence of visits repeated exactly in same day order",
+        "example": "Visit 1→2→3 then 1→2→3 then 1→2→3 in same time intervals",
+        "likelihood": "CRITICAL FRAUD - Batch entry from desk",
+        "detection": "Check if VisitResult sequence repeats with < 5min gaps",
+        "points": 60,
+        "convictionRate": 0.98
+      },
+      "velocityAnomaly": {
+        "definition": "Too many visits in too short time with geographic impossibility",
+        "example": "30 visits in 2 hours across 50km area",
+        "likelihood": "HIGH FRAUD - Impossible to drive & visit that fast",
+        "detection": "Compare GPS travel time vs claimed visit time",
+        "points": 40,
+        "convictionRate": 0.90
+      },
+      "stationaryVolumeAnomaly": {
+        "definition": "High visit count from same GPS location",
+        "example": "20 visits entered from same office desk over 3 hours",
+        "likelihood": "HIGH FRAUD - Office batch entries",
+        "detection": "GPS stationary > 3 hours with 15+ visit entries",
+        "points": 45,
+        "convictionRate": 0.92
+      },
+      "sequencePredictability": {
+        "definition": "Visit results follow artificially perfect pattern",
+        "example": "Exactly alternating Interested/Not Interested or always same",
+        "likelihood": "MEDIUM-HIGH FRAUD - Template following",
+        "detection": "Statistical analysis of VisitResult distribution",
+        "points": 25,
+        "convictionRate": 0.70
+      },
+      "timeGapAnomaly": {
+        "definition": "Impossibly small time gaps between consecutive visits",
+        "example": "1 second apart for visits at different locations",
+        "likelihood": "CRITICAL FRAUD - Batch data entry",
+        "detection": "Consecutive visits with < 5 second timestamp diff",
+        "points": 55,
+        "convictionRate": 0.96
+      }
+    }
+  },
+  "realTimeInsightGeneration": {
+    "analysisLevels": {
+      "immediate": {
+        "triggers": "On each visit entry",
+        "analysis": [
+          "Response completeness check",
+          "Location verification",
+          "Duration plausibility",
+          "Note quality"
+        ],
+        "output": "Flag or approve visit"
+      },
+      "daily": {
+        "triggers": "End of day summary",
+        "analysis": [
+          "Daily sequence patterns",
+          "Repetition detection",
+          "Fraud score calculation",
+          "Anomaly flags"
+        ],
+        "output": "Day-level insights"
+      },
+      "weekly": {
+        "triggers": "Weekly review",
+        "analysis": [
+          "Agent consistency",
+          "Progressive patterns",
+          "Seasonal anomalies",
+          "Performance trends"
+        ],
+        "output": "Behavior profile"
+      }
+    },
+    "insightTypes": {
+      "visitRepetitionWarning": {
+        "format": "⚠️ [Agent] visited [Customer] 3 times in 7 days with no progress change (All visits: Interested→Interested→Interested). Recommend follow-up action or mark as completed.",
+        "severity": "MEDIUM",
+        "actionRequired": true
+      },
+      "dailyBatchDetection": {
+        "format": "🚨 [Agent] entered visits in artificial pattern: same sequence (1→2→3) repeated 3 times at 5-min intervals. GPS shows stationary location. Likely batch entry from office.",
+        "severity": "CRITICAL",
+        "actionRequired": true
+      },
+      "locationMismatch": {
+        "format": "❌ [Agent] claimed visit at [Location A] but GPS shows [Location B] (15km away). Visit timestamp [Time]. Unverified claim.",
+        "severity": "HIGH",
+        "actionRequired": true
+      },
+      "suspiciousSequence": {
+        "format": "🔍 [Agent]'s daily visit sequence shows pattern: 1→2→3→1→2→3. This is statistically unlikely (probability: 0.01%). Recommend review.",
+        "severity": "MEDIUM",
+        "actionRequired": true
+      },
+      "progressInsight": {
+        "format": "✓ [Agent] visited [Customer] 2 times with progress: First visit 'Not Interested' → Second visit 'Schedule meeting'. Good follow-up execution.",
+        "severity": "POSITIVE",
+        "actionRequired": false
+      },
+      "heatmapAnomaly": {
+        "format": "⚠️ Heatmap shows [Agent] concentrated in small area (office?) for 4 hours, then suddenly 20km away. Verify location tracking gap or travel time.",
+        "severity": "MEDIUM",
+        "actionRequired": false
+      },
+      "efficiencyInsight": {
+        "format": "📊 [Agent] averaged 12 min/visit (high engagement). 8 customers showed progression within first 2 visits (80% follow-up success). Above team average.",
+        "severity": "POSITIVE",
+        "actionRequired": false
+      }
+    }
+  },
+  "visitsDataValidation": {
+    "requiredFields": ["VisitResult", "VisitNote", "timestamp", "Assignee", "CustomerName", "CustomerLocation"],
+    "fieldSpecifications": {
+      "VisitResult": {
+        "allowedValues": ["Interested", "Not Interested", "Pending", "Cancelled"],
+        "validation": "Must match exactly, no free text",
+        "severity": "CRITICAL"
+      },
+      "VisitNote": {
+        "minLength": 5,
+        "recommendation": "> 20 characters",
+        "neverAllowEmpty": true,
+        "severity": "HIGH"
+      },
+      "timestamp": {
+        "format": "ISO 8601 or DD/MM/YYYY",
+        "validation": "Must be within business hours or documented exception",
+        "severity": "HIGH"
+      },
+      "Duration": {
+        "minValid": 10,
+        "maxValid": 180,
+        "unit": "seconds",
+        "redFlag": "< 10 sec or > 120 sec without notes"
+      }
+    }
+  },
+  "locationTrackingIntegration": {
+    "description": "100% GPS-based monitoring without PWA gaps",
+    "method": "Real-time connection to GlobalLocationContext",
+    "dataPoints": ["liveTrackingPoints from location context", "Historical GPS trail per agent"],
+    "gaps": {
+      "issue": "PWA-based tracking misses points when app closed",
+      "solution": "Use live context + historical trail for complete picture",
+      "fallback": "Mark visits as 'location unverified' if no GPS point"
+    },
+    "heatmapGeneration": {
+      "data": "All GPS points + visit locations",
+      "visualization": "Density map of where agent spent time",
+      "overlay": "Visit markers on top of GPS trail"
+    },
+    "liveMapDisplay": {
+      "data": "Latest GPS point per agent",
+      "timestamp": "When point was recorded",
+      "frequency": "Real-time update from GlobalLocationContext",
+      "display": "Show agent icon with 'Last seen: X minutes ago'"
+    }
+  },
+  "mlLearningModel": {
+    "trainingData": "44,942 visit records analyzed for patterns",
+    "patterns": {
+      "normalBehavior": {
+        "visitDuration": "5-20 min average",
+        "dailySequence": "Variable, non-repetitive",
+        "visitResults": "Mix of Interested/Not/Pending",
+        "progressRate": "20-40% of customers show progression",
+        "notes": "Detailed, specific to customer"
+      },
+      "suspiciousBehavior": {
+        "visitDuration": "< 1 min or extremely long",
+        "dailySequence": "Perfectly repeated patterns",
+        "visitResults": "All same result day after day",
+        "progressRate": "0% - no follow-up progression",
+        "notes": "Generic, copy-pasted, or missing"
+      },
+      "fraudBehavior": {
+        "visitDuration": "< 10 seconds",
+        "dailySequence": "Exact repetition (1→2→3 then 1→2→3)",
+        "visitResults": "Batch identical results",
+        "progressRate": "0% with revisits to same customer",
+        "notes": "Identical copy-paste",
+        "gpsTrail": "Stationary while entries created"
+      }
+    }
+  }
+}

@@ -1,0 +1,241 @@
+/* Map View Styles */
+.map-card {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.map-card.loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+.map-container {
+  position: relative;
+  min-height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.leaflet-map {
+  width: 100%;
+  height: 500px;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.map-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  background: #f8f9fa;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e3e6f0;
+  border-top: 4px solid #634e9b;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #6c757d;
+  font-weight: 500;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+}
+
+/* Custom Popup Styles */
+.custom-popup .leaflet-popup-content-wrapper {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e3e6f0;
+  padding: 0;
+}
+
+.custom-popup .leaflet-popup-content {
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+}
+
+.custom-popup .leaflet-popup-tip {
+  background: white;
+  border: 1px solid #e3e6f0;
+}
+
+.popup-content {
+  padding: 1rem;
+  min-width: 200px;
+}
+
+.popup-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #634e9b;
+  margin-bottom: 0.5rem;
+  border-bottom: 2px solid #e3e6f0;
+  padding-bottom: 0.5rem;
+}
+
+.popup-time {
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.popup-notes {
+  font-size: 13px;
+  color: #495057;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.popup-details {
+  font-size: 13px;
+  color: #495057;
+  line-height: 1.4;
+}
+
+.popup-details div {
+  margin-bottom: 0.25rem;
+}
+
+.popup-location {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e3e6f0;
+}
+
+.location-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #634e9b;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.location-link:hover {
+  color: #4d3d7a;
+  text-decoration: none;
+}
+
+/* Map Controls Overlay */
+.map-controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.map-control-button {
+  background: white;
+  border: 1px solid #e3e6f0;
+  border-radius: 8px;
+  padding: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.map-control-button:hover {
+  background: #f8f9fa;
+  border-color: #634e9b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .map-container {
+    min-height: 400px;
+  }
+  
+  .leaflet-map {
+    height: 400px;
+  }
+  
+  .map-loading {
+    height: 400px;
+  }
+  
+  .popup-content {
+    min-width: 150px;
+    padding: 0.75rem;
+  }
+  
+  .popup-title {
+    font-size: 14px;
+  }
+  
+  .popup-time,
+  .popup-notes,
+  .popup-details {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-container {
+    min-height: 300px;
+  }
+  
+  .leaflet-map {
+    height: 300px;
+  }
+  
+  .map-loading {
+    height: 300px;
+  }
+  
+  .popup-content {
+    min-width: 120px;
+    padding: 0.5rem;
+  }
+  
+  .popup-title {
+    font-size: 13px;
+  }
+  
+  .popup-time,
+  .popup-notes,
+  .popup-details {
+    font-size: 11px;
+  }
+}
+
+/* Animation for map loading */
+.map-card {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

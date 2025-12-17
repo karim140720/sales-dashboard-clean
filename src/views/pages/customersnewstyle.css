@@ -1,0 +1,91 @@
+Approach
+
+- Consistent, modern cards with subtle box-shadows and border-radius.
+- Proper use of spacing (`gap` and `padding`), especially between search/filter controls and cards.
+- Flexbox/Stacking for evenly distributed buttons and badges, center-aligned text.
+- Button and badge sizes matching the screenshot (plus/minus icons, colored badges).
+- Top-right language buttons fixed-aligned, styled with proper padding and rounded corners.
+- Horizontal scroll bar for tags, aligning with selected filters.
+- Floating plus-action button ("Check In"/add) bottom right, as a prominent circle.
+- Primary color and secondary color usage matching the visual style.
+- List items/cards using grid or flex `column`.
+- "Assign", "Filters", "Recommend" as neat rounded action icons with labels.
+- Search bar full-width with consistent border-radius.
+- Details (e.g., "orders", "potential" badge) in horizontal rows, using icons.
+
+Below is an improved version of the selection achieving these goals (with comments):
+import React from 'react';
+import { FaPhone, FaWhatsapp, FaMapMarkerAlt, FaPlus, FaCheck, FaFilter, FaUserCheck, FaThumbsUp } from 'react-icons/fa';
+
+const actionIcons = [
+  { icon: <FaFilter />, label: 'Filters' },
+  { icon: <FaUserCheck />, label: 'Assign' },
+  { icon: <FaThumbsUp />, label: 'Recommend', highlight: true },
+];
+
+const filters = ['Name', 'District', 'City', 'Visit Assignee'];
+
+const customers = [
+  {
+    key: 1,
+    tag: 'm.abdallah',
+    name: 'Saada Suites Serviced Apartments',
+    status: 'potential',
+    orders: 26,
+    address: 'الرياض - المطار',
+    icons: [
+      { icon: <FaPhone />, color: '#7e57c2' },
+      { icon: <FaWhatsapp />, color: '#44C553' },
+      { icon: <FaMapMarkerAlt />, color: '#4f4f4f' },
+    ],
+  },
+  // Add more customers as needed
+];
+
+const Customers = () => (
+  <div
+    style={{
+      minHeight: '100vh',
+      background: '#F4F4F9',
+      fontFamily: 'Cairo, sans-serif',
+      margin: 0,
+      padding: 0,
+      position: 'relative',
+      overflowX: 'hidden',
+    }}
+  >
+    {/* LANGUAGE SWITCH TOP RIGHT */}
+    <div style={{
+      position: 'fixed', top: 20, right: 20, display: 'flex', gap: 8, zIndex: 999,
+    }}>
+      <button style={{
+        background: '#7e57c2', color: '#fff', border: 0, borderRadius: 8,
+        padding: '6px 18px', fontWeight: 600, fontSize: 14,
+      }}>العربية</button>
+      <button style={{
+        background: '#efeafe', color: '#7e57c2', border: 0, borderRadius: 8,
+        padding: '6px 18px', fontWeight: 600, fontSize: 14,
+      }}>English</button>
+    </div>
+
+    {/* MAIN CARD */}
+    <div style={{
+      margin: '94px 6px 0', // top margin leaves space for header
+      background: '#fff', borderRadius: 18, boxShadow: '0 6px 24px #b19cd947',
+      padding: '18px 14px 30px',
+      display: 'flex', flexDirection: 'column', gap: 18, alignItems: 'stretch',
+      minHeight: '82vh',
+    }}>
+      {/* Action Icons */}
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 22 }}>
+        {actionIcons.map(({ icon, label, highlight }) => (
+          <div
+            key={label}
+            style={{
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+              gap: 2,
+            }}
+          >
+            <div style={{
+              background: highlight ? '#20CB7D' : '#f6f6fb',
+              color: highlight ? '#fff' : '#6d6d6d',

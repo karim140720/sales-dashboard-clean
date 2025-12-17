@@ -1,0 +1,266 @@
+/* Filter Panel Styles */
+.filter-panel {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.filter-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-icon {
+  font-size: 1.2rem;
+}
+
+.filter-badge {
+  background: #4caf50;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.btn-reset {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  color: #666;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-reset:hover {
+  background: #efefef;
+  border-color: #999;
+  color: #333;
+}
+
+.filter-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.filter-section.advanced-filters {
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+  animation: slide-down 0.3s ease-out;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #666;
+  text-transform: capitalize;
+}
+
+.filter-input {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  background: white;
+  color: #333;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: #4caf50;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+  background: #fafafa;
+}
+
+.filter-input:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.toggle-advanced {
+  width: 100%;
+  padding: 12px;
+  background: #f9f9f9;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.toggle-advanced:hover {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.toggle-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.toggle-advanced[aria-expanded="true"] .toggle-icon {
+  transform: rotate(0deg);
+}
+
+.toggle-text {
+  flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .filter-panel {
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+
+  .filter-header {
+    margin-bottom: 12px;
+  }
+
+  .filter-section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .filter-title {
+    font-size: 0.95rem;
+  }
+
+  .btn-reset {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .filter-panel {
+    background: #2a2a2a;
+    border-color: #404040;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .filter-title {
+    color: #ddd;
+  }
+
+  .filter-badge {
+    background: #4caf50;
+    color: white;
+  }
+
+  .btn-reset {
+    background: #333;
+    border-color: #404040;
+    color: #999;
+  }
+
+  .btn-reset:hover {
+    background: #3a3a3a;
+    border-color: #505050;
+    color: #ccc;
+  }
+
+  .filter-section.advanced-filters {
+    border-top-color: #333;
+  }
+
+  .filter-label {
+    color: #aaa;
+  }
+
+  .filter-input {
+    background: #333;
+    border-color: #404040;
+    color: #ddd;
+  }
+
+  .filter-input:focus {
+    border-color: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+    background: #3a3a3a;
+  }
+
+  .filter-input:disabled {
+    background: #2a2a2a;
+    color: #666;
+  }
+
+  .toggle-advanced {
+    background: #333;
+    border-color: #404040;
+    color: #999;
+  }
+
+  .toggle-advanced:hover {
+    background: #3a3a3a;
+    color: #ccc;
+  }
+}
+
+/* Accessibility */
+.filter-input:focus-visible {
+  outline: 2px solid #4caf50;
+  outline-offset: 2px;
+}
+
+.toggle-advanced:focus-visible {
+  outline: 2px solid #4caf50;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .filter-panel {
+    display: none;
+  }
+}

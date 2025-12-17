@@ -1,0 +1,500 @@
+// Premium Bottom Navigation with Glassmorphism & Advanced Animations
+
+.app-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 9999;
+    padding: 0 8px 12px;
+    box-sizing: border-box;
+    
+    // Premium Glassmorphism Background - Enhanced visibility
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.9) 50%,
+        rgba(255, 255, 255, 0.85) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    
+    // Multi-layer border with gradient
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 28px 28px 0 0;
+    
+    // Premium shadow with multiple layers
+    box-shadow: 
+        0 -8px 32px rgba(0, 0, 0, 0.08),
+        0 -4px 16px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    
+    // Smooth entrance animation - FAST
+    animation: slideUpPremium 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    transform: translateZ(0);
+    will-change: transform;
+    
+    // Hover effect on entire nav - FAST
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    // Decorative backdrop layer - Purple Theme - HIGHER OPACITY
+    .nav-backdrop {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            rgba(99, 78, 155, 0.12) 0%,
+            rgba(99, 78, 155, 0.15) 50%,
+            rgba(142, 123, 184, 0.18) 100%
+        );
+        border-radius: 28px 28px 0 0;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        pointer-events: none;
+    }
+    
+    &:hover .nav-backdrop {
+        opacity: 1;
+    }
+    
+    // Animated glow effect - Purple Theme - HIGHER OPACITY & FASTER
+    .nav-glow {
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 40px;
+        background: radial-gradient(
+            ellipse at center,
+            rgba(99, 78, 155, 0.25) 0%,
+            rgba(142, 123, 184, 0.15) 40%,
+            transparent 70%
+        );
+        filter: blur(20px);
+        animation: glowPulse 1.5s ease-in-out infinite;
+        pointer-events: none;
+    }
+    
+    // Navigation Items
+    .nav-item {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 12px 8px 8px;
+        margin: 0 4px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        color: rgba(108, 117, 125, 1);
+        border-radius: 20px;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: visible;
+        z-index: 1;
+        
+        // Individual item backdrop - HIGHER OPACITY
+        .nav-item-backdrop {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.4) 0%,
+                rgba(255, 255, 255, 0.2) 100%
+            );
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            pointer-events: none;
+        }
+        
+        // Icon wrapper for advanced animations - FAST
+        .nav-icon-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        // Icon styling - FAST
+        .nav-icon {
+            position: relative;
+            z-index: 2;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+        }
+        
+        // Icon glow effect - Purple Light Theme - HIGHER OPACITY
+        .icon-glow {
+            position: absolute;
+            inset: -8px;
+            background: radial-gradient(
+                circle at center,
+                rgba(142, 123, 184, 0.6) 0%,
+                rgba(184, 168, 212, 0.4) 50%,
+                transparent 70%
+            );
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: blur(12px);
+            pointer-events: none;
+        }
+        
+        // Label styling - HIGHER OPACITY
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        
+        // Ripple effect - Purple Light Theme - HIGHER OPACITY & FAST
+        .nav-ripple {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: radial-gradient(
+                circle at center,
+                rgba(142, 123, 184, 0.4) 0%,
+                rgba(184, 168, 212, 0.3) 50%,
+                transparent 70%
+            );
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+        
+        // Hover State - Premium Animations with Purple Theme - HIGHER OPACITY
+        &:hover {
+            color: #634e9b;
+            transform: translateY(-8px) scale(1.05);
+            
+            .nav-item-backdrop {
+                opacity: 1;
+                background: linear-gradient(
+                    135deg,
+                    rgba(142, 123, 184, 0.35) 0%,
+                    rgba(184, 168, 212, 0.25) 100%
+                );
+                box-shadow: 
+                    0 8px 24px rgba(99, 78, 155, 0.35),
+                    0 4px 12px rgba(142, 123, 184, 0.25),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            }
+            
+            .nav-icon-wrapper {
+                transform: scale(1.15) rotate(5deg);
+            }
+            
+            .nav-icon {
+                transform: scale(1.1);
+                filter: drop-shadow(0 4px 12px rgba(99, 78, 155, 0.6));
+            }
+            
+            .icon-glow {
+                opacity: 1;
+                animation: iconPulse 0.8s ease-in-out infinite;
+            }
+            
+            .nav-label {
+                opacity: 1;
+                transform: translateY(-2px);
+                font-weight: 700;
+                color: #634e9b;
+            }
+            
+            .nav-ripple {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+        
+        // Active State - Enhanced Premium Styling with Purple Theme - HIGHER OPACITY
+        &.active {
+            color: #634e9b;
+            transform: translateY(-4px);
+            
+            .nav-item-backdrop {
+                opacity: 1;
+                background: linear-gradient(
+                    135deg,
+                    rgba(99, 78, 155, 0.4) 0%,
+                    rgba(142, 123, 184, 0.3) 100%
+                );
+                box-shadow: 
+                    0 12px 32px rgba(99, 78, 155, 0.45),
+                    0 6px 16px rgba(142, 123, 184, 0.35),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                    0 0 0 2px rgba(99, 78, 155, 0.3);
+            }
+            
+            .nav-icon-wrapper {
+                transform: scale(1.1);
+            }
+            
+            .nav-icon {
+                transform: scale(1.08);
+                filter: drop-shadow(0 6px 16px rgba(99, 78, 155, 0.7));
+            }
+            
+            .icon-glow {
+                opacity: 1;
+                animation: iconPulse 0.8s ease-in-out infinite;
+            }
+            
+            .nav-label {
+                opacity: 1;
+                font-weight: 700;
+                color: #634e9b;
+            }
+            
+            // Active indicator dot - Purple Gradient - HIGHER OPACITY
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 4px;
+                width: 6px;
+                height: 6px;
+                background: linear-gradient(135deg, #634e9b 0%, #8e7bb8 100%);
+                border-radius: 50%;
+                box-shadow: 0 0 16px rgba(99, 78, 155, 0.8);
+                animation: activePulse 1s ease-in-out infinite;
+            }
+        }
+        
+        // Click animation
+        &:active {
+            transform: translateY(-6px) scale(0.98);
+            
+            .nav-icon-wrapper {
+                transform: scale(1.05) rotate(-5deg);
+            }
+            
+            .nav-ripple {
+                opacity: 0.8;
+                transform: scale(2);
+            }
+        }
+    }
+    
+    // Sidebar toggle button special styling - Purple Theme
+    .nav-item.sidebar-toggle {
+        &.active {
+            .nav-item-backdrop {
+                background: linear-gradient(
+                    135deg,
+                    rgba(99, 78, 155, 0.2) 0%,
+                    rgba(142, 123, 184, 0.15) 100%
+                );
+            }
+        }
+    }
+    
+    // Premium Active Indicator - Smooth Sliding with Purple Gradient - HIGHER OPACITY & FASTER
+    .nav-indicator {
+        position: absolute;
+        bottom: 8px;
+        left: calc((100% / 5) * var(--active-index) + 8px);
+        width: calc((100% / 5) - 16px);
+        height: 4px;
+        background: linear-gradient(
+            90deg,
+            rgba(99, 78, 155, 0.8) 0%,
+            #634e9b 25%,
+            #8e7bb8 75%,
+            rgba(142, 123, 184, 0.8) 100%
+        );
+        border-radius: 2px;
+        box-shadow: 
+            0 0 20px rgba(99, 78, 155, 0.8),
+            0 0 40px rgba(142, 123, 184, 0.5);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        pointer-events: none;
+        z-index: 0;
+        animation: indicatorGlow 1.2s ease-in-out infinite;
+        
+        &::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.6) 50%,
+                transparent 100%
+            );
+            border-radius: 2px;
+            animation: indicatorShine 2s ease-in-out infinite;
+        }
+    }
+}
+
+// Premium Animations
+@keyframes slideUpPremium {
+    from {
+        transform: translateY(100%) translateZ(0);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) translateZ(0);
+        opacity: 1;
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 0.7;
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes activePulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 16px rgba(99, 78, 155, 0.8);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.2);
+        box-shadow: 0 0 24px rgba(99, 78, 155, 1);
+    }
+}
+
+@keyframes indicatorGlow {
+    0%, 100% {
+        box-shadow: 
+            0 0 20px rgba(99, 78, 155, 0.8),
+            0 0 40px rgba(142, 123, 184, 0.5);
+    }
+    50% {
+        box-shadow: 
+            0 0 28px rgba(99, 78, 155, 1),
+            0 0 56px rgba(142, 123, 184, 0.7);
+    }
+}
+
+@keyframes indicatorShine {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(200%);
+    }
+}
+
+// Responsive Design
+@media (min-width: 992px) {
+    .app-bottom-nav {
+        display: none !important;
+    }
+}
+
+// Force bottom nav to stay visible on mobile/tablet only
+@media (max-width: 991px) {
+    .app-bottom-nav {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        z-index: 9999 !important;
+        transform: translateZ(0) !important;
+        will-change: transform !important;
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        background: linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.9) 50%,
+            rgba(255, 255, 255, 0.85) 100%
+        ) !important;
+        backdrop-filter: blur(20px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    }
+}
+
+// Dark mode support (optional enhancement)
+@media (prefers-color-scheme: dark) {
+    .app-bottom-nav {
+        background: linear-gradient(
+            135deg,
+            rgba(30, 30, 40, 0.95) 0%,
+            rgba(25, 25, 35, 0.9) 50%,
+            rgba(20, 20, 30, 0.85) 100%
+        );
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 
+            0 -8px 32px rgba(0, 0, 0, 0.5),
+            0 -4px 16px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        
+    
+            
+            .nav-item-backdrop {
+                background: linear-gradient(
+                    135deg,
+                    rgba(99, 78, 155, 0.25) 0%,
+                    rgba(142, 123, 184, 0.18) 100%
+                );
+            }
+            
+            &.active {
+                color: #4e2c97;
+            }
+            
+            &:hover {
+                color: #6b4fa7;
+            }
+        }
+    }
+
+
+// Legacy support for old nav classes
+.nav-pills .nav-link.active, 
+.nav-pills .show > .nav-link {
+    background-color: var(--primary-color);
+}
+
+.nav-pills .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+.nav-item .c-nav-link[aria-current], 
+.nav-item .c-nav-link.active {
+    color: #634e9b;
+}

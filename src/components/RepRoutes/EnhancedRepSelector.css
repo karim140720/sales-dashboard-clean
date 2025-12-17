@@ -1,0 +1,293 @@
+/* Enhanced Rep Selector Styles - No CoreUI Dependencies */
+.enhanced-rep-selector {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.rep-selector-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #634e9b 0%, #634e9b 100%);
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 8px 25px rgba(99, 78, 155, 0.3);
+}
+
+.rep-selector-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rep-selector-subtitle {
+  font-size: 0.95rem;
+  margin: 0;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.selected-count {
+  font-weight: 600;
+  color: #ffeb3b;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.rep-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  max-width: 100%;
+}
+
+.rep-card {
+  background: white;
+  border: 2px solid #e3e6f0;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.rep-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border-color: #634e9b;
+}
+
+.rep-card:focus {
+  outline: none;
+  border-color: #634e9b;
+  box-shadow: 0 0 0 3px rgba(99, 78, 155, 0.1);
+}
+
+.rep-card.selected {
+  background: linear-gradient(135deg, #634e9b 0%, #4d3d7a 100%);
+  color: white;
+  border-color: #634e9b;
+  box-shadow: 0 12px 30px rgba(99, 78, 155, 0.4);
+  transform: translateY(-2px);
+}
+
+.rep-card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  min-height: 140px;
+}
+
+.rep-avatar-container {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.rep-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  border: 3px solid;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rep-card.selected .rep-avatar {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.rep-status-indicator {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid white;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.rep-info {
+  margin-bottom: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rep-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: inherit;
+}
+
+.rep-email {
+  font-size: 0.875rem;
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.rep-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+
+.status-badge.success {
+  background: linear-gradient(135deg, #634e9b 0%, #4d3d7a 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 78, 155, 0.3);
+}
+
+.status-badge.error {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+.error-message {
+  font-size: 0.75rem;
+  color: #e74c3c;
+  text-align: center;
+  line-height: 1.3;
+  max-width: 160px;
+  word-wrap: break-word;
+}
+
+.rep-card.selected .error-message {
+  color: #f8c2c2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .rep-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  
+  .rep-card-content {
+    padding: 1.25rem;
+    min-height: 120px;
+  }
+  
+  .rep-avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  
+  .rep-name {
+    font-size: 1rem;
+  }
+  
+  .rep-email {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .rep-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  
+  .rep-card-content {
+    padding: 1rem;
+    min-height: 100px;
+  }
+  
+  .rep-avatar {
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+  }
+  
+  .rep-name {
+    font-size: 0.9rem;
+  }
+  
+  .rep-email {
+    font-size: 0.75rem;
+  }
+  
+  .status-badge {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+/* Animation for card entrance */
+.rep-card {
+  animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger animation for multiple cards */
+.rep-card:nth-child(1) { animation-delay: 0.1s; }
+.rep-card:nth-child(2) { animation-delay: 0.2s; }
+.rep-card:nth-child(3) { animation-delay: 0.3s; }
+.rep-card:nth-child(4) { animation-delay: 0.4s; }

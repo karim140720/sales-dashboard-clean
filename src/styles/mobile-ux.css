@@ -1,0 +1,388 @@
+/* Mobile UX Improvements */
+
+/* Touch-friendly tap targets (minimum 44px x 44px) */
+button,
+a[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.btn,
+.card-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 16px;
+}
+
+a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Larger touch areas for small buttons */
+.btn-sm {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 8px 12px;
+}
+
+/* Better touch feedback */
+@media (hover: none) {
+  button:active,
+  a[role="button"]:active,
+  .btn:active,
+  .card-btn:active {
+    background-color: rgba(0, 0, 0, 0.08);
+    transform: scale(0.98);
+  }
+
+  /* Add haptic-like visual feedback */
+  button:active,
+  a[role="button"]:active {
+    transition: all 0.1s ease-out;
+  }
+}
+
+/* Mobile-specific form inputs */
+@media (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  select,
+  textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 12px;
+    min-height: 44px;
+    border-radius: 8px;
+    width: 100%;
+  }
+
+  /* Better contrast on mobile */
+  input,
+  select,
+  textarea {
+    border: 1px solid #999;
+  }
+
+  /* Larger labels on mobile */
+  label {
+    font-size: 1rem;
+    padding: 8px 0;
+    display: block;
+  }
+
+  /* Full-width buttons on mobile */
+  .btn-full {
+    width: 100%;
+  }
+
+  /* Stack buttons on mobile */
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-group .btn {
+    width: 100%;
+  }
+}
+
+/* Responsive modal/drawer adjustments */
+@media (max-width: 640px) {
+  /* Full-height modals on small screens */
+  .modal,
+  .drawer,
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    border-radius: 0;
+    z-index: 2000;
+  }
+
+  /* Drawer should slide from bottom */
+  .drawer {
+    bottom: auto;
+    right: auto;
+    border-radius: 12px 12px 0 0;
+    max-height: 90vh;
+    animation: slide-up 0.3s ease-out;
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* Better modal backdrop on mobile */
+  .modal-backdrop {
+    backdrop-filter: blur(4px);
+  }
+
+  /* Better scrolling in modals */
+  .modal-body,
+  .drawer-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Prevent zooming on double tap */
+@media (max-width: 768px) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  /* Prevent accidental text selection */
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Better scrolling performance */
+.scrollable,
+.list,
+.table {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  .container,
+  .card,
+  .panel {
+    padding: 12px 16px;
+  }
+
+  .spacer-lg {
+    margin: 12px 0;
+  }
+
+  .spacer-md {
+    margin: 8px 0;
+  }
+
+  .spacer-sm {
+    margin: 4px 0;
+  }
+}
+
+/* Mobile-optimized navigation */
+@media (max-width: 768px) {
+  /* Larger tab targets */
+  [role="tab"] {
+    min-height: 48px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Better touch spacing */
+  nav a,
+  nav button {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+  }
+
+  /* Mobile breadcrumbs */
+  .breadcrumb {
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb-item {
+    font-size: 0.9rem;
+  }
+}
+
+/* Responsive cards */
+@media (max-width: 768px) {
+  .card {
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .card-list {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  /* Single column on mobile */
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Safe area support for notched devices */
+@supports (padding: max(0px)) {
+  @media (max-width: 768px) {
+    body {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    .modal-footer,
+    .sticky-bottom {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* Viewport meta tag adjustments */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Prevent horizontal scroll */
+  * {
+    max-width: 100%;
+  }
+}
+
+/* Dark mode mobile adjustments */
+@media (prefers-color-scheme: dark) and (max-width: 768px) {
+  button,
+  a[role="button"],
+  .btn {
+    background: #333;
+    color: #ddd;
+  }
+
+  button:active,
+  a[role="button"]:active,
+  .btn:active {
+    background: #444;
+  }
+
+  input,
+  select,
+  textarea {
+    background: #2a2a2a;
+    color: #ddd;
+    border-color: #404040;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    background: #333;
+    border-color: #4caf50;
+  }
+}
+
+/* High DPI devices (Retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Thinner borders to account for pixel density */
+  input,
+  select,
+  textarea,
+  button,
+  .card,
+  .table {
+    border-width: 0.5px;
+  }
+}
+
+/* Landscape mode adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+  .modal,
+  .drawer {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  button {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+
+  .btn-group {
+    flex-direction: row;
+  }
+
+  .modal-header,
+  .modal-footer {
+    padding: 8px 12px;
+  }
+}
+
+/* Accessibility for mobile */
+@media (max-width: 768px) {
+  /* Larger touch targets for critical actions */
+  .btn-primary,
+  .btn-danger,
+  [role="menuitem"] {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Better focus indication */
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #4caf50;
+    outline-offset: 2px;
+  }
+
+  /* Reduced animation on mobile */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Print mobile adjustments */
+@media print {
+  @media (max-width: 768px) {
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .mobile-no-print,
+    .navigation,
+    .action-menu,
+    .sidebar {
+      display: none !important;
+    }
+
+    .content {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  }
+}

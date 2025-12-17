@@ -1,0 +1,48 @@
+/* TrendlineChartContainer.scss */
+
+.trendline-chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.chart-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.chart-filters > div {
+  flex: 1;
+  min-width: 200px;
+}
+
+.chart-filters label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.chart-filters .react-select__control {
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.chart-filters .react-datepicker-wrapper {
+  width: 100%;
+}
+
+.chart-filters .react-datepicker__input-container input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.trendline-chart-container canvas {
+  max-height: 400px;
+}

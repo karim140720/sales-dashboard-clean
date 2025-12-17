@@ -1,0 +1,160 @@
+{
+  "services": [
+    {
+      "id": "facade_cleaning",
+      "keywords": ["واجهة", "facade", "تنظيف", "cleaning", "cleaning facade"],
+      "name": "تنظيف الواجهات",
+      "description": "تنظيف واجهة المبنى من الخارج",
+      "category": "maintenance",
+      "frequency": "monthly"
+    },
+    {
+      "id": "elevator_maintenance",
+      "keywords": ["مصعد", "elevator", "maintenance", "صيانة"],
+      "name": "صيانة المصاعد",
+      "description": "صيانة دورية للمصاعد",
+      "category": "maintenance",
+      "frequency": "monthly"
+    },
+    {
+      "id": "staff_training",
+      "keywords": ["تدريب", "training", "staff", "موظفين"],
+      "name": "تدريب الموظفين",
+      "description": "برامج تدريبية للموظفين",
+      "category": "training",
+      "duration": "continuous"
+    },
+    {
+      "id": "reception_training",
+      "keywords": ["استقبال", "reception", "front desk", "تدريب"],
+      "name": "تدريب طاقم الاستقبال",
+      "description": "تدريب على التعامل مع النزلاء",
+      "category": "training",
+      "duration": "continuous"
+    },
+    {
+      "id": "laundry_service",
+      "keywords": ["غسيل", "laundry", "كوي", "ironing"],
+      "name": "خدمات الغسيل والكوي",
+      "description": "خدمة غسيل وكوي الملابس",
+      "category": "customer_service",
+      "frequency": "as_needed"
+    },
+    {
+      "id": "room_service",
+      "keywords": ["خدمة الغرف", "room service", "نظافة"],
+      "name": "خدمة النظافة اليومية",
+      "description": "نظافة الغرف بشكل يومي",
+      "category": "customer_service",
+      "frequency": "daily"
+    },
+    {
+      "id": "parking_maintenance",
+      "keywords": ["موقف", "parking", "مواقف", "maintenance"],
+      "name": "صيانة مواقف السيارات",
+      "description": "صيانة وتهيئة مواقف السيارات",
+      "category": "maintenance",
+      "frequency": "monthly"
+    },
+    {
+      "id": "carpet_cleaning",
+      "keywords": ["سجادة", "carpet", "carpet cleaning", "rug cleaning", "floor carpet"],
+      "excludeKeywords": ["cleaning the toilet", "toilet cleaning", "bathroom cleaning brush"],
+      "name": "تنظيف السجاد",
+      "description": "تنظيف السجاد العميق",
+      "category": "cleaning",
+      "frequency": "quarterly"
+    },
+    {
+      "id": "pest_control",
+      "keywords": ["مكافحة", "pest", "control", "حشرات", "pest control"],
+      "excludeKeywords": ["switch", "button", "panel", "lighting", "central control"],
+      "name": "مكافحة الحشرات",
+      "description": "خدمة مكافحة الحشرات الدورية",
+      "category": "maintenance",
+      "frequency": "quarterly"
+    },
+    {
+      "id": "fire_safety_inspection",
+      "keywords": ["حريق", "fire", "safety", "inspection", "سلامة"],
+      "name": "فحص أنظمة السلامة من الحرائق",
+      "description": "فحص أنظمة الإطفاء والإنذار",
+      "category": "compliance",
+      "frequency": "monthly"
+    },
+    {
+      "id": "hvac_maintenance",
+      "keywords": ["تكييف", "hvac", "maintenance", "صيانة"],
+      "name": "صيانة أنظمة التكييف",
+      "description": "صيانة دورية لأنظمة التكييف",
+      "category": "maintenance",
+      "frequency": "quarterly"
+    },
+    {
+      "id": "plumbing_service",
+      "keywords": ["سباكة", "plumbing", "maintenance", "صيانة"],
+      "name": "خدمات السباكة",
+      "description": "صيانة وتصليح أنظمة السباكة",
+      "category": "maintenance",
+      "frequency": "as_needed"
+    },
+    {
+      "id": "electrical_maintenance",
+      "keywords": ["كهرباء", "electrical", "maintenance", "صيانة"],
+      "name": "صيانة أنظمة الكهرباء",
+      "description": "فحص وصيانة الأنظمة الكهربائية",
+      "category": "maintenance",
+      "frequency": "monthly"
+    },
+    {
+      "id": "wifi_setup",
+      "keywords": ["واي فاي", "wifi", "internet", "network", "شبكة"],
+      "name": "إعداد شبكة الإنترنت",
+      "description": "إعداد وتشغيل شبكة واي فاي في المرفق",
+      "category": "technology",
+      "frequency": "one_time"
+    },
+    {
+      "id": "compliance_consulting",
+      "keywords": ["امتثال", "compliance", "license", "رخصة", "شهادة"],
+      "name": "خدمات استشارية للامتثال",
+      "description": "استشارات للحصول على التراخيص والشهادات",
+      "category": "compliance",
+      "frequency": "as_needed"
+    },
+    {
+      "id": "signage_installation",
+      "keywords": ["لوحة", "sign", "signboard", "اسم", "اسم المبنى", "building name", "exterior sign", "illuminated sign", "hotel name sign", "apartments name"],
+      "excludeKeywords": ["parking sign", "traffic sign", "regulatory sign", "work room", "break room", "designated work"],
+      "name": "تركيب لوحات إعلانية",
+      "description": "تركيب لوحات الاسم والعناوين",
+      "category": "installation",
+      "frequency": "one_time"
+    },
+    {
+      "id": "cctv_installation",
+      "keywords": ["كاميرات", "cctv", "security", "مراقبة"],
+      "name": "تركيب كاميرات المراقبة",
+      "description": "نظام كاميرات مراقبة وطنية",
+      "category": "security",
+      "frequency": "one_time"
+    },
+    {
+      "id": "accessibility_improvements",
+      "keywords": ["إتاحة", "accessibility", "wheelchair", "ramp", "كرسي"],
+      "name": "تحسينات الإتاحة",
+      "description": "إنشاء منحدرات ومداخل للأشخاص ذوي الإعاقة",
+      "category": "compliance",
+      "frequency": "one_time"
+    },
+    {
+      "id": "furniture_installation",
+      "keywords": ["أثاث", "furniture", "installation", "تركيب"],
+      "name": "تركيب الأثاث",
+      "description": "تركيب وترتيب الأثاث في الغرف",
+      "category": "installation",
+      "frequency": "one_time"
+    }
+  ]
+}
+

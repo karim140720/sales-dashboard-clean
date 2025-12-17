@@ -1,0 +1,17 @@
+[Unit]
+Description=PDF Analysis Backend (FastAPI)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/sales.thv/backend
+Environment="PORT=8000"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/usr/bin/env uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

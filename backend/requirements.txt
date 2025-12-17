@@ -1,0 +1,29 @@
+# FastAPI and Server
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+
+# PDF Processing Libraries (multiple for robustness)
+PyMuPDF==1.24.0  # Best for Arabic text - Primary
+pdfplumber==0.11.0  # Good for structured content - Secondary
+PyPDF2==3.0.1  # Fallback option - Tertiary
+
+# Text Processing and NLP
+regex==2024.11.6  # Advanced regex for Arabic/English
+python-dateutil==2.9.0
+
+# Utilities
+pydantic==2.9.2
+python-dotenv==1.0.1
+
+# Translation
+deep-translator==1.11.4
+
+# Logging
+colorlog==6.8.2
+
+# Optional: Advanced NLP (uncomment if needed)
+# spacy==3.7.5
+# nltk==3.9.1
+# transformers==4.46.0
+

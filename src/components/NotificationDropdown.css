@@ -1,0 +1,652 @@
+/* ============================================
+   MODERN NOTIFICATION DROPDOWN & MODAL STYLES
+   Matching the app's modern design system
+   ============================================ */
+
+/* Notification Bell Toggle */
+.modern-notification-toggle {
+  border: none !important;
+  background: transparent !important;
+  padding: 0.5rem !important;
+}
+
+.modern-notification-bell-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.modern-notification-bell-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.modern-notification-bell-icon {
+  color: #634e9b;
+  transition: color 0.2s ease;
+}
+
+.modern-notification-bell-wrapper:hover .modern-notification-bell-icon {
+  color: #8b7bb8;
+}
+
+.modern-notification-badge {
+  font-size: 0.7rem !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4) !important;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Dropdown Container */
+.modern-notification-dropdown {
+  width: 420px !important;
+  max-height: 600px !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 
+    0 20px 60px rgba(99, 78, 155, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden !important;
+  background: white !important;
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dropdown Header */
+.modern-notification-dropdown-header {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  padding: 1.25rem 1.5rem;
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modern-notification-header-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.modern-notification-header-btn {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  padding: 0.375rem 0.75rem !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+  font-size: 0.875rem !important;
+}
+
+.modern-notification-header-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Dropdown List */
+.modern-notification-dropdown-list {
+  max-height: 400px;
+  overflow-y: auto;
+  background: #f8f9fa;
+}
+
+/* Custom Scrollbar */
+.modern-notification-dropdown-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modern-notification-dropdown-list::-webkit-scrollbar-track {
+  background: #f1f3f5;
+}
+
+.modern-notification-dropdown-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  border-radius: 3px;
+}
+
+.modern-notification-dropdown-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #4d3d7a 0%, #634e9b 100%);
+}
+
+/* Dropdown Empty State */
+.modern-notification-dropdown-empty {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: #6c757d;
+}
+
+.modern-notification-dropdown-empty svg {
+  opacity: 0.5;
+  margin-bottom: 1rem;
+}
+
+/* Dropdown Notification Item */
+.modern-notification-dropdown-item {
+  padding: 1rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.modern-notification-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.modern-notification-dropdown-item:hover {
+  background: #f8f9fa;
+  transform: translateX(4px);
+}
+
+.modern-notification-dropdown-item.unread {
+  background: linear-gradient(90deg, rgba(99, 78, 155, 0.05) 0%, white 10%);
+  border-left: 3px solid #634e9b;
+}
+
+.modern-notification-dropdown-item.unread:hover {
+  background: linear-gradient(90deg, rgba(99, 78, 155, 0.08) 0%, #f8f9fa 10%);
+}
+
+.modern-notification-dropdown-item-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.modern-notification-dropdown-indicator-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modern-notification-dropdown-indicator {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  top: 0;
+  right: 0;
+  box-shadow: 0 0 0 2px white;
+  z-index: 1;
+}
+
+.modern-notification-dropdown-type-icon {
+  width: 24px;
+  height: 24px;
+  opacity: 0.8;
+}
+
+.modern-notification-dropdown-text-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.modern-notification-dropdown-item-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.modern-notification-dropdown-item-text {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.modern-notification-dropdown-unread-badge {
+  width: 8px;
+  height: 8px;
+  background: #634e9b;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.modern-notification-dropdown-importance-badge {
+  font-size: 0.75rem !important;
+  padding: 0.25rem 0.5rem !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+}
+
+.modern-notification-dropdown-mark-read-btn {
+  background: rgba(99, 78, 155, 0.1);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #634e9b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.modern-notification-dropdown-mark-read-btn:hover {
+  background: rgba(99, 78, 155, 0.2);
+  transform: scale(1.1);
+}
+
+/* Dropdown Footer */
+.modern-notification-dropdown-footer {
+  padding: 1rem 1.5rem;
+  background: white;
+  border-top: 1px solid #e9ecef;
+  text-align: center;
+}
+
+.modern-notification-view-all-btn {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%) !important;
+  color: white !important;
+  border: none !important;
+  padding: 0.625rem 1.5rem !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 12px rgba(99, 78, 155, 0.3) !important;
+}
+
+.modern-notification-view-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 78, 155, 0.4) !important;
+  color: white !important;
+}
+
+/* ============================================
+   MODAL STYLES
+   ============================================ */
+
+.modern-notification-modal .modal-backdrop {
+  background: rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(4px);
+}
+
+.modern-notification-modal .modal-content {
+  border: none !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  box-shadow: 
+    0 25px 80px rgba(99, 78, 155, 0.2),
+    0 10px 30px rgba(0, 0, 0, 0.15) !important;
+  animation: modalSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modern-notification-modal .modal-dialog {
+  max-width: 800px !important;
+}
+
+.modern-notification-modal-header {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  padding: 1.5rem 2rem;
+  color: white;
+  border-bottom: none !important;
+}
+
+.modern-notification-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.modern-notification-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+}
+
+.modern-notification-close-btn {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modern-notification-close-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  transform: rotate(90deg);
+}
+
+/* Modal Filters */
+.modern-notification-filters {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.modern-notification-filter-btn {
+  flex: 1;
+  padding: 0.625rem 1rem;
+  border: 2px solid #e9ecef;
+  background: white;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modern-notification-filter-btn:hover {
+  border-color: #634e9b;
+  color: #634e9b;
+  background: rgba(99, 78, 155, 0.05);
+}
+
+.modern-notification-filter-btn.active {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  border-color: #634e9b;
+  color: white;
+  box-shadow: 0 4px 12px rgba(99, 78, 155, 0.3);
+}
+
+/* Modal List */
+.modern-notification-list {
+  max-height: 500px;
+  overflow-y: auto;
+  background: #f8f9fa;
+}
+
+.modern-notification-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modern-notification-list::-webkit-scrollbar-track {
+  background: #f1f3f5;
+}
+
+.modern-notification-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%);
+  border-radius: 4px;
+}
+
+.modern-notification-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #4d3d7a 0%, #634e9b 100%);
+}
+
+/* Modal Empty State */
+.modern-notification-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #6c757d;
+}
+
+.modern-notification-empty svg {
+  opacity: 0.4;
+  margin-bottom: 1rem;
+}
+
+/* Modal Notification Item */
+.modern-notification-item {
+  padding: 1.25rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.modern-notification-item:last-child {
+  border-bottom: none;
+}
+
+.modern-notification-item:hover {
+  background: #f8f9fa;
+  transform: translateX(4px);
+}
+
+.modern-notification-item.unread {
+  background: linear-gradient(90deg, rgba(99, 78, 155, 0.05) 0%, white 10%);
+  border-left: 4px solid #634e9b;
+}
+
+.modern-notification-item.unread:hover {
+  background: linear-gradient(90deg, rgba(99, 78, 155, 0.08) 0%, #f8f9fa 10%);
+}
+
+.modern-notification-item-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.modern-notification-indicator-wrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(99, 78, 155, 0.05);
+  border-radius: 12px;
+}
+
+.modern-notification-indicator {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  top: -2px;
+  right: -2px;
+  box-shadow: 0 0 0 3px white;
+  z-index: 1;
+}
+
+.modern-notification-type-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.modern-notification-text-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.modern-notification-item-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.modern-notification-item-text {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.modern-notification-unread-badge {
+  width: 10px;
+  height: 10px;
+  background: #634e9b;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.modern-notification-importance-badge {
+  font-size: 0.75rem !important;
+  padding: 0.25rem 0.625rem !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+}
+
+.modern-notification-mark-read-btn {
+  background: rgba(99, 78, 155, 0.1);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #634e9b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.modern-notification-mark-read-btn:hover {
+  background: rgba(99, 78, 155, 0.2);
+  transform: scale(1.1);
+}
+
+/* Modal Footer */
+.modern-notification-modal-footer {
+  padding: 1.25rem 2rem;
+  background: white;
+  border-top: 1px solid #e9ecef;
+}
+
+.modern-notification-action-btn {
+  padding: 0.625rem 1.25rem !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+}
+
+.modern-notification-action-btn.btn-primary {
+  background: linear-gradient(135deg, #634e9b 0%, #8b7bb8 100%) !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(99, 78, 155, 0.3) !important;
+}
+
+.modern-notification-action-btn.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 78, 155, 0.4) !important;
+}
+
+.modern-notification-action-btn.btn-outline-secondary {
+  border: 2px solid #e9ecef !important;
+  color: #6c757d !important;
+}
+
+.modern-notification-action-btn.btn-outline-secondary:hover {
+  border-color: #634e9b !important;
+  color: #634e9b !important;
+  background: rgba(99, 78, 155, 0.05) !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modern-notification-dropdown {
+    width: 90vw !important;
+    max-width: 400px !important;
+  }
+
+  .modern-notification-modal .modal-dialog {
+    max-width: 95vw !important;
+    margin: 1rem auto !important;
+  }
+
+  .modern-notification-filters {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .modern-notification-filter-btn {
+    width: 100%;
+  }
+}
+
+/* RTL Support */
+[dir="rtl"] .modern-notification-dropdown-item.unread {
+  border-left: none;
+  border-right: 3px solid #634e9b;
+}
+
+[dir="rtl"] .modern-notification-item.unread {
+  border-left: none;
+  border-right: 4px solid #634e9b;
+}
+
+[dir="rtl"] .modern-notification-dropdown-item:hover,
+[dir="rtl"] .modern-notification-item:hover {
+  transform: translateX(-4px);
+}
+
+[dir="rtl"] .modern-notification-indicator {
+  right: auto;
+  left: -2px;
+}
+
+[dir="rtl"] .modern-notification-dropdown-indicator {
+  right: auto;
+  left: 0;
+}
+

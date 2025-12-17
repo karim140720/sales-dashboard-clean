@@ -1,0 +1,102 @@
+/* Enhanced Date Range Picker Styles - Orders.js Style */
+.enhanced-date-range-picker {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  /* allow dropdowns/menus inside to render outside this box instead of being clipped */
+  overflow: visible;
+  min-width: 600px;
+}
+
+/* Responsive adjustments */
+.enhanced-date-range-picker .d-flex {
+  gap: 1rem;
+}
+
+.enhanced-date-range-picker .form-control {
+  min-width: 150px;
+}
+
+.enhanced-date-range-picker .dropdown-toggle {
+  min-width: 150px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .enhanced-date-range-picker {
+    min-width: auto;
+    width: 100%;
+    padding: 1rem;
+  }
+  
+  .enhanced-date-range-picker .d-flex {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .enhanced-date-range-picker .form-control,
+  .enhanced-date-range-picker .dropdown-toggle {
+    min-width: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .enhanced-date-range-picker {
+    padding: 0.75rem;
+  }
+}
+
+/* Ensure dropdowns/menus/popovers inside the datepicker are on top of maps/overlays */
+.enhanced-date-range-picker .dropdown-menu,
+.enhanced-date-range-picker .ant-dropdown,
+.enhanced-date-range-picker .rc-dropdown,
+.enhanced-date-range-picker .Select-menu,
+.enhanced-date-range-picker .select-dropdown,
+.enhanced-date-range-picker .popover,
+.enhanced-date-range-picker .menu,
+.enhanced-date-range-picker .dropdown,
+.enhanced-date-range-picker .react-datepicker__triangle,
+.enhanced-date-range-picker .react-datepicker-popper,
+.enhanced-date-range-picker .bp3-popover {
+  z-index: 2200 !important;
+  overflow: visible !important;
+}
+
+/* Broader catch-all: any element that looks like a menu/dropdown inside the picker
+   Increase z-index to exceed map and other overlays that might be present. */
+.enhanced-date-range-picker [class*="dropdown"],
+.enhanced-date-range-picker [class*="Dropdown"],
+.enhanced-date-range-picker [class*="menu"],
+.enhanced-date-range-picker [class*="Menu"],
+.enhanced-date-range-picker [role="menu"],
+.enhanced-date-range-picker [role="listbox"],
+.enhanced-date-range-picker [data-popper],
+.enhanced-date-range-picker [data-coreui],
+.enhanced-date-range-picker [data-toggle="dropdown"] {
+  z-index: 100000 !important;
+  overflow: visible !important;
+}
+
+/* Animation for component entrance */
+.enhanced-date-range-picker {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

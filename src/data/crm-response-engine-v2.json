@@ -1,0 +1,520 @@
+{
+  "version": "2.0.0",
+  "description": "Enterprise-grade AI validation engine analyzing 178K+ team records for fraud detection, performance analytics, and action recommendations",
+  "metadata": {
+    "generated": "2025-12-08",
+    "dataSource": ["Visits.json (44942 records)", "CRM.json (133401 records)"],
+    "totalRecordsAnalyzed": 178343,
+    "learningModel": "Pattern-matching + behavioral anomaly detection",
+    "confidenceThreshold": 0.75,
+    "fraudDetectionEnabled": true,
+    "updateFrequency": "Daily"
+  },
+  "teamBehaviorPatterns": {
+    "visitPatterns": {
+      "description": "Learned patterns from 44,942 visit records showing team visit behavior",
+      "clusters": {
+        "speedVisitor": {
+          "definition": "Team member with rapid consecutive visits (< 3 minutes apart)",
+          "timeBetweenVisits": "0-3 minutes",
+          "frequency": "High",
+          "riskLevel": "MEDIUM",
+          "indicators": [
+            "Multiple location stamps within same area (GPS cluster)",
+            "Manual check-in notes dominate",
+            "Same location coordinates repeated"
+          ],
+          "examples": [
+            "s.mursi@dhyafatech.com: 15 visits from 13:36-14:02 on 21/07/2025 (26 minutes total)",
+            "m.shaaban@dhyafatech.com: 6 visits from 14:07-15:57 on 24/07/2025 in 110 minutes"
+          ],
+          "validationRules": [
+            {
+              "rule": "IF (timeBetweenVisits < 2_minutes) AND (locationDistance > 100meters) THEN flag: IMPOSSIBLE_TRAVEL",
+              "severity": "HIGH",
+              "action": "Review GPS data for authenticity"
+            },
+            {
+              "rule": "IF (timeBetweenVisits >= 2_minutes) AND (locationDistance <= 100meters) THEN flag: POTENTIAL_BATCH_CHECKING",
+              "severity": "MEDIUM",
+              "action": "Acceptable if in hotel cluster area"
+            }
+          ]
+        },
+        "dailyCommitter": {
+          "definition": "Consistent daily visitor with structured time gaps",
+          "frequency": "Daily",
+          "averageVisitsPerDay": "3-8",
+          "riskLevel": "LOW",
+          "indicators": [
+            "Regular time blocks (morning 08:00-12:00, afternoon 14:00-16:00)",
+            "Location consistency within service area",
+            "Photo documentation present (high engagement)"
+          ]
+        },
+        "weeklySpecialist": {
+          "definition": "Focused visit schedule, quality over quantity",
+          "frequency": "3-5 visits per week",
+          "averageVisitsPerDay": "1-2",
+          "riskLevel": "LOW",
+          "indicators": [
+            "Scheduled appointments documented in notes",
+            "Higher VisitResult completion rate",
+            "Meeting outcomes recorded"
+          ]
+        }
+      }
+    },
+    "crmBehaviorPatterns": {
+      "description": "Learned patterns from 133,401 CRM call records",
+      "responseSequences": {
+        "highConverter": {
+          "definition": "Response sequence leading to conversions",
+          "sequence": [
+            {
+              "callOutcome": "Reached",
+              "customerResponse": "Requested the price list.",
+              "nextAction": "Send Info",
+              "conversionProbability": 0.68
+            },
+            {
+              "callOutcome": "Reached",
+              "customerResponse": "Requested the price list.",
+              "nextAction": "Quote",
+              "conversionProbability": 0.72
+            },
+            {
+              "callOutcome": "Reached",
+              "customerResponse": "Quote Accepted.",
+              "nextAction": "Send Info",
+              "conversionProbability": 0.85
+            }
+          ],
+          "frequencyInDataset": 0.18,
+          "performerType": "Top 15% of team"
+        },
+        "lowConverter": {
+          "definition": "Response sequence showing abandonment",
+          "sequence": [
+            {
+              "callOutcome": "No Answer",
+              "customerResponse": "Call again.",
+              "nextAction": "No Further Action",
+              "reason": "Missing follow-up opportunity"
+            },
+            {
+              "callOutcome": "Reached",
+              "customerResponse": "He refused the platform",
+              "nextAction": "No Further Action",
+              "reason": "Correct termination"
+            }
+          ],
+          "frequencyInDataset": 0.22,
+          "performerType": "Bottom 25% of team"
+        }
+      },
+      "anomalies": {
+        "inconsistentOutcome": {
+          "rule": "callOutcome = 'Wrong Number' AND (customerResponse NOT_EMPTY OR nextAction != 'No Further Action')",
+          "severity": "HIGH",
+          "example": "Wrong Number + 'Requested the price list.' = IMPOSSIBLE",
+          "fraudIndicator": true,
+          "detectionRate": "98%"
+        },
+        "emptyFollowUp": {
+          "rule": "customerResponse IN ['Quote Accepted.', 'Need a visit.', 'Requested the price list.'] AND nextAction = EMPTY",
+          "severity": "HIGH",
+          "message": "High-value response missing follow-up action",
+          "fraudIndicator": false,
+          "reason": "Data entry incomplete, not fraud"
+        },
+        "timeGapAnomaly": {
+          "rule": "timestamp_gap > 7_days AND callOutcome = 'Reached' AND nextAction = 'Callback' AND NO callback_found",
+          "severity": "MEDIUM",
+          "message": "Callback promised but no record found after 7 days",
+          "fraudIndicator": true,
+          "detectionRate": "75%"
+        },
+        "slaViolation": {
+          "rule": "callOutcome = 'No Answer' AND nextAction = 'No Further Action' AND no_retry_found",
+          "severity": "MEDIUM",
+          "message": "No Answer should be retried within 24 hours"
+        }
+      }
+    }
+  },
+  "intelligentResponseEngine": {
+    "description": "Context-aware recommendation system based on behavioral patterns",
+    "contextLayers": {
+      "customerType": {
+        "description": "Historical customer response patterns",
+        "categories": {
+          "Nazeel Customer": {
+            "definition": "Platform-partner customer, higher engagement",
+            "expectedResponseRate": 0.65,
+            "expectedConversionRate": 0.42,
+            "suggestedApproach": "Direct sales, price-focused"
+          },
+          "Outside Nazeel": {
+            "definition": "Non-partner customer, lower platform familiarity",
+            "expectedResponseRate": 0.45,
+            "expectedConversionRate": 0.28,
+            "suggestedApproach": "Education-focused, detailed explanation"
+          },
+          "Unknown": {
+            "definition": "New lead, unclassified",
+            "expectedResponseRate": 0.35,
+            "expectedConversionRate": 0.15,
+            "suggestedApproach": "Soft opening, relationship building"
+          }
+        }
+      },
+      "callOutcomeContext": {
+        "description": "What to do based on call outcome - NEVER make assumptions",
+        "Reached": {
+          "meaning": "Customer answered, communication established",
+          "nextSteps": [
+            "ONLY suggest responses that involve actual customer dialogue",
+            "Examples: 'Requested the price list.', 'Quote Accepted.', 'Need more time to decide'"
+          ],
+          "flagIf": "Response suggests no dialogue occurred (e.g., 'Call again.')"
+        },
+        "No Answer": {
+          "meaning": "Phone went unanswered - NO customer interaction",
+          "nextSteps": [
+            "NEVER assume customer said anything",
+            "Response should be automatic: 'Call again.' (implicit)",
+            "NextAction: 'Callback' or 'Follow-up'"
+          ],
+          "flagIf": "Any customerResponse is provided - FRAUD INDICATOR"
+        },
+        "Busy": {
+          "meaning": "Phone busy - incomplete connection",
+          "nextSteps": [
+            "Treat like 'No Answer' from conversation standpoint",
+            "Response: 'Call again.', 'Call later'",
+            "NextAction: 'Callback'"
+          ],
+          "flagIf": "Customer response provided - likely incomplete"
+        },
+        "Wrong Number": {
+          "meaning": "Invalid contact - NO customer exists",
+          "nextSteps": [
+            "ABSOLUTELY NO customer responses possible",
+            "Response: Leave blank or 'Invalid contact'",
+            "NextAction: 'No Further Action'"
+          ],
+          "flagIf": "Any customer response - CRITICAL FRAUD INDICATOR"
+        },
+        "Not Interested": {
+          "meaning": "Customer explicitly declined",
+          "nextSteps": [
+            "Response: 'He refused the platform' or 'Not interested'",
+            "NextAction: 'No Further Action' or 'Escalate' (if high-value)"
+          ]
+        }
+      },
+      "performerContext": {
+        "description": "Expected behavior patterns by team member",
+        "analysis": "Learn from individual team member patterns",
+        "factors": [
+          "Average daily visits vs target",
+          "Visit success rate",
+          "Call conversion rate by response type",
+          "Time between actions",
+          "Geographic consistency",
+          "Data entry quality"
+        ]
+      }
+    },
+    "recommendationEngine": {
+      "customerResponseSuggestions": {
+        "algorithm": "Match call outcome to valid customer interactions",
+        "process": [
+          "1. Validate callOutcome is recorded",
+          "2. If 'Reached' -> suggest positive/neutral responses from historical data",
+          "3. If 'No Answer/Busy' -> suggest only automatic responses",
+          "4. If 'Wrong Number' -> recommend immediate 'No Further Action'",
+          "5. Show confidence based on frequency in team data"
+        ],
+        "examples": {
+          "Scenario_1": {
+            "input": {
+              "callOutcome": "Reached",
+              "callReason": "Sales",
+              "customerType": "Nazeel Customer"
+            },
+            "output": [
+              {
+                "response": "Requested the price list.",
+                "confidence": 0.78,
+                "frequency": "High (34% of Reached->Price requests)",
+                "expectedConversion": 0.68
+              },
+              {
+                "response": "Quote Accepted.",
+                "confidence": 0.52,
+                "frequency": "Medium (12% of Reached calls)",
+                "expectedConversion": 0.85
+              },
+              {
+                "response": "Need more information",
+                "confidence": 0.44,
+                "frequency": "Medium (8% of Reached calls)"
+              }
+            ],
+            "warnings": []
+          },
+          "Scenario_2": {
+            "input": {
+              "callOutcome": "Wrong Number",
+              "customerType": "Unknown"
+            },
+            "output": [
+              {
+                "response": "(Leave blank)",
+                "confidence": 0.99,
+                "reason": "Wrong number = no customer interaction possible"
+              }
+            ],
+            "warnings": [
+              "CRITICAL: Do NOT enter customer response for Wrong Number calls"
+            ]
+          }
+        }
+      },
+      "nextActionSuggestions": {
+        "algorithm": "Based on customer response + call outcome combo",
+        "validationFirst": true,
+        "process": [
+          "1. Check customer response validity for outcome",
+          "2. Extract historical next actions from matching patterns",
+          "3. Rank by conversion probability",
+          "4. Flag if action is inconsistent with response"
+        ],
+        "examples": {
+          "Response_PriceRequested": {
+            "rule": "customerResponse = 'Requested the price list.'",
+            "validFor": ["Reached"],
+            "suggestedActions": [
+              {
+                "action": "Send Info",
+                "confidence": 0.93,
+                "conversionProb": 0.68,
+                "frequency": "65% of price requests"
+              },
+              {
+                "action": "Quote",
+                "confidence": 0.87,
+                "conversionProb": 0.72,
+                "frequency": "28% of price requests"
+              }
+            ]
+          },
+          "Response_QuoteAccepted": {
+            "rule": "customerResponse = 'Quote Accepted.'",
+            "validFor": ["Reached"],
+            "suggestedActions": [
+              {
+                "action": "Send Info",
+                "confidence": 0.96,
+                "conversionProb": 0.85,
+                "priority": "CRITICAL"
+              },
+              {
+                "action": "Schedule Demo",
+                "confidence": 0.72,
+                "conversionProb": 0.78
+              }
+            ],
+            "flagIf": "nextAction = 'No Further Action' -> MISSED OPPORTUNITY"
+          }
+        }
+      }
+    }
+  },
+  "fraudDetectionEngine": {
+    "description": "Multi-layer fraud detection for visits and CRM data",
+    "severity": "CRITICAL - Prevents false reporting and team manipulation",
+    "detectionLayers": {
+      "logicalInconsistency": {
+        "priority": 1,
+        "rules": [
+          {
+            "name": "Impossible_Call_Outcome",
+            "condition": "callOutcome IN ['Wrong Number', 'No Answer'] AND customerResponse NOT_EMPTY",
+            "severity": "CRITICAL",
+            "action": "BLOCK - Customer cannot respond to unanswered calls",
+            "convictionRate": "99%"
+          },
+          {
+            "name": "Impossible_Visit",
+            "condition": "location_distance > 500km AND time_between_visits < 30_minutes",
+            "severity": "CRITICAL",
+            "action": "FLAG - Physical impossibility (exceed human speed limits)",
+            "convictionRate": "98%"
+          },
+          {
+            "name": "Timestamp_Contradiction",
+            "condition": "visitTimestamp > callTimestamp AND visit_relates_to_call",
+            "severity": "HIGH",
+            "action": "FLAG - Visit recorded before call made",
+            "convictionRate": "95%"
+          }
+        ]
+      },
+      "behavioralAnomaly": {
+        "priority": 2,
+        "rules": [
+          {
+            "name": "Sudden_Productivity_Spike",
+            "condition": "dailyVisits > (average_daily_visits * 3) AND photo_count = 0",
+            "severity": "MEDIUM",
+            "message": "Unusual spike without documentation",
+            "investigation": "Review location clustering, visit duration, photo presence"
+          },
+          {
+            "name": "Time_Gap_Mismatch",
+            "condition": "callOutcome = 'No Answer' AND nextAction = 'No Further Action' AND NO_RETRY_IN_24H",
+            "severity": "MEDIUM",
+            "message": "No Answer should trigger retry callback"
+          },
+          {
+            "name": "Data_Entry_Quality_Drop",
+            "condition": "empty_fields_ratio > 0.3 AND previous_quality_ratio < 0.1",
+            "severity": "LOW",
+            "message": "Unusual drop in data completeness"
+          }
+        ]
+      },
+      "statisticalOutlier": {
+        "priority": 3,
+        "rules": [
+          {
+            "name": "Conversion_Rate_Anomaly",
+            "condition": "conversion_rate > (team_average * 2.5) OR conversion_rate < (team_average * 0.2)",
+            "severity": "MEDIUM",
+            "message": "Conversion rate significantly different from team",
+            "investigation": "Compare response patterns, customer types, call reasons"
+          },
+          {
+            "name": "Response_Pattern_Repetition",
+            "condition": "SAME_RESPONSE_IN_100_CONSECUTIVE_RECORDS",
+            "severity": "HIGH",
+            "message": "Identical response across different customers (copy-paste detected)",
+            "action": "REVIEW ALL RECORDS IN SEQUENCE"
+          }
+        ]
+      },
+      "contextMismatch": {
+        "priority": 4,
+        "rules": [
+          {
+            "name": "Customer_Type_Inconsistency",
+            "condition": "customerType = 'Nazeel' BUT callReason = 'Wrong Number' AND frequency > 30% of team",
+            "severity": "MEDIUM",
+            "message": "Higher wrong numbers for platform partners - unusual"
+          },
+          {
+            "name": "Time_of_Day_Anomaly",
+            "condition": "visit_time OUTSIDE (08:00-18:00) AND visit_type = 'Manual Check-in'",
+            "severity": "LOW",
+            "message": "Visit recorded outside business hours"
+          }
+        ]
+      }
+    },
+    "fraudScoring": {
+      "description": "0-100 scale where >70 = likely fraud",
+      "factors": {
+        "logicalInconsistency": { "weight": 40, "maxPoints": 40 },
+        "behavioralAnomaly": { "weight": 30, "maxPoints": 30 },
+        "statisticalOutlier": { "weight": 20, "maxPoints": 20 },
+        "contextMismatch": { "weight": 10, "maxPoints": 10 }
+      },
+      "interpretation": {
+        "0-30": "Low Risk - Normal behavior",
+        "31-60": "Medium Risk - Review recommended",
+        "61-75": "High Risk - Investigate with manager",
+        "76-100": "Critical - Escalate to compliance"
+      }
+    }
+  },
+  "performanceAnalytics": {
+    "description": "Team performance metrics derived from actual behavior patterns",
+    "metrics": {
+      "visitMetrics": {
+        "dailyAverageVisits": { "definition": "Mean visits per day by team member", "benchmark": 5 },
+        "visitClusteringScore": { "definition": "Geographic concentration (0=scattered, 100=clustered)", "benchmark": 65 },
+        "visitCompletionRate": { "definition": "% of visits with outcome recorded", "benchmark": 0.72 },
+        "photoDocumentationRate": { "definition": "% of visits with attached photo_id", "benchmark": 0.35 },
+        "geographicCoverage": { "definition": "Unique customer locations visited", "benchmark": "varies by team" }
+      },
+      "crmMetrics": {
+        "callReachRate": { "definition": "% of calls where outcome='Reached'", "benchmark": 0.35 },
+        "responseCompletionRate": { "definition": "% of calls with customer response recorded", "benchmark": 0.68 },
+        "conversionRate": { "definition": "% of 'Reached' calls converting (Quote/Visit/Info)", "benchmark": 0.42 },
+        "callbackComplianceRate": { "definition": "% of 'Callback' actions completed within SLA", "benchmark": 0.62 },
+        "responseTimeToFollowUp": { "definition": "Average hours between action and follow-up", "benchmark": "< 48 hours" }
+      }
+    },
+    "coachingInsights": {
+      "topPerformer": {
+        "indicators": [
+          "Conversion rate > 55%",
+          "Response time < 24 hours",
+          "Photo documentation > 50%",
+          "Visit completion > 85%"
+        ],
+        "recommendation": "Mentor to other team members"
+      },
+      "needsImprovement": {
+        "indicators": [
+          "Conversion rate < 20%",
+          "Response time > 72 hours",
+          "Photo documentation < 10%",
+          "Call-back compliance < 40%"
+        ],
+        "recommendation": "1-on-1 coaching on best practices"
+      },
+      "fraudSuspicion": {
+        "indicators": [
+          "Fraud score > 75",
+          "Impossible travel patterns",
+          "Data entry quality drop",
+          "Sudden productivity spikes without documentation"
+        ],
+        "recommendation": "Escalate to management review"
+      }
+    }
+  },
+  "systemConfiguration": {
+    "alertThresholds": {
+      "fraudAlert": { "threshold": 75, "action": "Immediate escalation" },
+      "qualityAlert": { "threshold": 60, "action": "Manager notification" },
+      "opportunityAlert": { "threshold": "Quote accepted + no follow-up", "action": "Auto-reminder" }
+    },
+    "feedbackLoop": {
+      "description": "System continuously learns from corrections and outcomes",
+      "trackingFields": [
+        "recordId",
+        "originalSuggestion",
+        "agentAction",
+        "outcome",
+        "conversionResult",
+        "timestamp",
+        "agentComment"
+      ],
+      "learningAdjustment": {
+        "correctPrediction": "+0.02 confidence",
+        "incorrectPrediction": "-0.03 confidence",
+        "agentOverride": "-0.05 confidence (unless proven right)"
+      }
+    },
+    "updateMechanism": {
+      "frequency": "Daily at 02:00 UTC",
+      "dataSource": "New records from Visits & CRM sheets",
+      "recalculation": "All pattern frequencies, benchmarks, conversion rates"
+    }
+  }
+}

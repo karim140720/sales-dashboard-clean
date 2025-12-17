@@ -1,0 +1,185 @@
+/* Stats Cards Styles */
+.stats-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  overflow: hidden;
+  position: relative;
+}
+
+.stats-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stats-card.loading {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-loader {
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Card Type Styles */
+.stats-card.first-visit {
+  background: linear-gradient(135deg, #634e9b 0%, #4d3d7a 100%);
+  color: white;
+}
+
+.stats-card.last-visit {
+  background: linear-gradient(135deg, #8e7bb8 0%, #634e9b 100%);
+  color: white;
+}
+
+.stats-card.total-visits {
+  background: linear-gradient(135deg, #b8a8d4 0%, #8e7bb8 100%);
+  color: white;
+}
+
+.stats-card.fraud-visits {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: white;
+}
+
+.stats-card.chart-card {
+  background: white;
+  border: 1px solid #e3e6f0;
+}
+
+/* Card Content */
+.stats-icon {
+  font-size: 24px;
+  margin-bottom: 0.75rem;
+  opacity: 0.9;
+}
+
+.stats-value {
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.stats-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Chart Styles */
+.chart-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #634e9b;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+}
+
+.chart-container {
+  height: 220px;
+  width: 100%;
+  position: relative;
+}
+
+.no-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #6c757d;
+  font-style: italic;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .stats-value {
+    font-size: 1.5rem;
+  }
+  
+  .stats-icon {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-card {
+    margin-bottom: 1rem;
+  }
+  
+  .stats-value {
+    font-size: 1.25rem;
+  }
+  
+  .stats-label {
+    font-size: 0.8rem;
+  }
+  
+  .chart-container {
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-value {
+    font-size: 1.125rem;
+  }
+  
+  .stats-icon {
+    font-size: 18px;
+  }
+  
+  .stats-label {
+    font-size: 0.75rem;
+  }
+  
+  .chart-container {
+    height: 160px;
+  }
+}
+
+/* Animation for card entrance */
+.stats-card {
+  animation: slideInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stagger animation for multiple cards */
+.stats-card:nth-child(1) { animation-delay: 0.1s; }
+.stats-card:nth-child(2) { animation-delay: 0.2s; }
+.stats-card:nth-child(3) { animation-delay: 0.3s; }
+.stats-card:nth-child(4) { animation-delay: 0.4s; }
+.stats-card:nth-child(5) { animation-delay: 0.5s; }

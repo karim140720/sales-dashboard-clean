@@ -1,0 +1,253 @@
+// Design Tokens - Based on Rep Routes Page (Source of Truth)
+// Use this file across the entire application for consistency
+
+// ============================================
+// COLORS - Primary Brand
+// ============================================
+$primary: #634e9b !default;
+$primary-dark: #4d3d7a !default;
+$primary-light: #8e7bb8 !default;
+$primary-lighter: #b8a8d4 !default;
+
+// Primary Gradients
+$primary-gradient: linear-gradient(135deg, #634e9b 0%, #4d3d7a 100%);
+$primary-light-gradient: linear-gradient(135deg, #8e7bb8 0%, #634e9b 100%);
+$primary-lighter-gradient: linear-gradient(135deg, #b8a8d4 0%, #8e7bb8 100%);
+
+// ============================================
+// COLORS - Secondary/Accent
+// ============================================
+$secondary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$accent-blue: #321fdb !default;
+$accent-blue-dark: #1a1494 !default;
+$accent-blue-gradient: linear-gradient(135deg, #321fdb 0%, #4c2fdb 100%);
+
+// ============================================
+// COLORS - Semantic
+// ============================================
+$success: #28a745 !default;
+$success-light: #20c997 !default;
+$success-gradient: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+
+$danger: #e74c3c !default;
+$danger-dark: #c0392b !default;
+$danger-alt: #dc3545 !default;
+$danger-gradient: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+$danger-alt-gradient: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+
+$warning: #fd7e14 !default;
+$warning-light: #ffc107 !default;
+$warning-gradient: linear-gradient(135deg, #fd7e14 0%, #ffc107 100%);
+
+$info: #17a2b8 !default;
+$info-light: #20c997 !default;
+
+// ============================================
+// COLORS - Neutral
+// ============================================
+$gray-50: #f8f9fa !default;
+$gray-100: #e9ecef !default;
+$gray-200: #e3e6f0 !default;
+$gray-300: #dee2e6 !default;
+$gray-400: #c1c1c1 !default;
+$gray-500: #adb5bd !default;
+$gray-600: #6c757d !default;
+$gray-700: #495057 !default;
+$gray-800: #343a40 !default;
+$gray-900: #212529 !default;
+
+$text-primary: #212529 !default;
+$text-secondary: #495057 !default;
+$text-muted: #6c757d !default;
+$text-light: #adb5bd !default;
+
+$bg-primary: #ffffff !default;
+$bg-secondary: #f8f9fa !default;
+$bg-tertiary: #e9ecef !default;
+
+// Glassmorphism
+$glass-bg: rgba(255, 255, 255, 0.95);
+$glass-border: rgba(255, 255, 255, 0.2);
+
+// ============================================
+// BORDER RADIUS
+// ============================================
+$radius-sm: 6px !default;
+$radius-md: 8px !default;
+$radius-lg: 12px !default;
+$radius-xl: 16px !default;
+$radius-xxl: 20px !default;
+$radius-pill: 20px !default;
+$radius-round: 50% !default;
+
+// ============================================
+// SHADOWS
+// ============================================
+$shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 8px 25px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.15);
+$shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+$shadow-button: 0 4px 15px rgba(99, 78, 155, 0.4);
+$shadow-button-hover: 0 8px 25px rgba(99, 78, 155, 0.6);
+
+$shadow-glass: 
+  0 8px 32px rgba(0, 0, 0, 0.1),
+  0 0 0 1px rgba(255, 255, 255, 0.05);
+
+$text-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+$text-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+
+// ============================================
+// TYPOGRAPHY
+// ============================================
+$font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !default;
+$font-family-arabic: 'Cairo', 'Noto Sans Arabic', 'Arial Unicode MS', sans-serif !default;
+
+$font-size-xs: 0.75rem !default;      // 12px
+$font-size-sm: 0.875rem !default;     // 14px
+$font-size-base: 0.95rem !default;    // 15px
+$font-size-md: 1rem !default;         // 16px
+$font-size-lg: 1.125rem !default;     // 18px
+$font-size-xl: 1.5rem !default;       // 24px
+$font-size-2xl: 2rem !default;        // 32px
+$font-size-3xl: 2.5rem !default;      // 40px
+
+$font-weight-normal: 400 !default;
+$font-weight-medium: 500 !default;
+$font-weight-semibold: 600 !default;
+$font-weight-bold: 700 !default;
+$font-weight-extrabold: 800 !default;
+
+$line-height-tight: 1.2 !default;
+$line-height-normal: 1.4 !default;
+$line-height-relaxed: 1.5 !default;
+$line-height-loose: 1.6 !default;
+
+// ============================================
+// SPACING
+// ============================================
+$spacing-1: 0.25rem !default;   // 4px
+$spacing-2: 0.5rem !default;    // 8px
+$spacing-3: 0.75rem !default;  // 12px
+$spacing-4: 1rem !default;     // 16px
+$spacing-5: 1.25rem !default;   // 20px
+$spacing-6: 1.5rem !default;    // 24px
+$spacing-8: 2rem !default;     // 32px
+$spacing-10: 2.5rem !default;  // 40px
+$spacing-12: 3rem !default;    // 48px
+
+// Common patterns
+$card-padding: 1.5rem 2rem;
+$card-padding-mobile: 1rem 1.25rem;
+$section-margin: 32px;
+$section-margin-mobile: 24px;
+$card-gap: 1.25rem;
+$card-gap-mobile: 1rem;
+$container-padding: 24px;
+$container-padding-mobile: 16px;
+
+// ============================================
+// TRANSITIONS & ANIMATIONS
+// ============================================
+$ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ============================================
+// RESPONSIVE BREAKPOINTS
+// ============================================
+$breakpoint-xs: 480px !default;
+$breakpoint-sm: 768px !default;
+$breakpoint-md: 992px !default;
+$breakpoint-lg: 1200px !default;
+$breakpoint-xl: 1600px !default;
+
+// Mobile-first media queries
+@mixin mobile {
+  @media (max-width: #{$breakpoint-sm - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: #{$breakpoint-sm}) and (max-width: #{$breakpoint-md - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$breakpoint-md}) {
+    @content;
+  }
+}
+
+@mixin mobile-tablet {
+  @media (max-width: #{$breakpoint-md - 1px}) {
+    @content;
+  }
+}
+
+// ============================================
+// COMMON MIXINS
+// ============================================
+
+// Glassmorphism Card
+@mixin glass-card {
+  background: $glass-bg;
+  backdrop-filter: blur(20px);
+  border: 1px solid $glass-border;
+  box-shadow: $shadow-glass;
+}
+
+// Primary Button
+@mixin primary-button {
+  background: $primary-gradient;
+  color: white;
+  border: none;
+  border-radius: $radius-lg;
+  padding: 1rem 2rem;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: all $transition-normal;
+  box-shadow: $shadow-button;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-button-hover;
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Modern Card
+@mixin modern-card {
+  background: $bg-primary;
+  border: none;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-md;
+  padding: $card-padding;
+  transition: all $transition-normal;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+  
+  @include mobile {
+    padding: $card-padding-mobile;
+    border-radius: $radius-lg;
+  }
+}
+
+// Gradient Text
+@mixin gradient-text($gradient: $primary-gradient) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+

@@ -1,0 +1,275 @@
+.modern-overview {
+  /* Ant Design based overrides and layout helpers */
+  .av-topbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 12px; 
+    margin-bottom: 18px;
+    transition: all 0.3s ease;
+  }
+  
+  .av-topbar-left { 
+    display: flex; 
+    flex-direction: column;
+  }
+  
+  .av-topbar-right { 
+    display: flex; 
+    align-items: center;
+  }
+
+  .av-loader { 
+    padding: 60px 0; 
+    text-align: center; 
+    color: #6b7280;
+  }
+
+  .av-main { 
+    padding-bottom: 28px;
+  }
+
+  .av-hero { 
+    margin-bottom: 18px;
+  }
+  
+  .av-hero-card { 
+    border-radius: 12px; 
+    box-shadow: 0 10px 30px rgba(2,6,23,0.04);
+    transition: all 0.3s ease;
+  }
+  
+  .av-spark { 
+    margin-top: 8px;
+  }
+  
+  .av-hero-stats { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px;
+  }
+  
+  .av-hero-stats .ant-statistic { 
+    margin-bottom: 6px;
+  }
+
+  .av-small-card { 
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+  
+  .av-panel-card { 
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .av-alert-card { 
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+
+  /* Modern KPI Cards */
+  .modern-kpi-card {
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+    
+    &:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      transform: translateY(-2px);
+      border-color: #d9d9d9;
+    }
+    
+    .ant-card-body {
+      padding: 20px;
+    }
+  }
+
+  /* Enhanced table styling */
+  .ant-table {
+    .ant-table-thead > tr > th {
+      background: #fafafa;
+      font-weight: 600;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .ant-table-tbody > tr:hover > td {
+      background: #f5f5f5;
+    }
+  }
+
+  /* Modern reporting table specific styles */
+  .modern-reporting-table {
+    font-size: 12px;
+    
+    .ant-table-thead > tr > th {
+      background: #fafafa;
+      font-weight: 600;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .ant-table-tbody > tr:hover > td {
+      background: #f5f5f5;
+    }
+  }
+
+  /* Progress circles enhancement */
+  .ant-progress-circle {
+    .ant-progress-text {
+      font-weight: 600;
+      font-size: 14px;
+    }
+  }
+
+  /* Badge enhancements */
+  .ant-badge {
+    .ant-badge-count {
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+  }
+
+  /* Tag enhancements */
+  .ant-tag {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  /* Card title enhancements */
+  .ant-card-head-title {
+    font-weight: 600;
+    color: #262626;
+  }
+
+  /* Alert enhancements */
+  .ant-alert {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  /* Collapse enhancements */
+  .ant-collapse {
+    border: none;
+    
+    .ant-collapse-item {
+      border: none;
+      
+      .ant-collapse-header {
+        background: #fafafa;
+        border-radius: 6px;
+        font-weight: 500;
+      }
+    }
+  }
+
+  /* List enhancements */
+  .ant-list-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  /* Button enhancements */
+  .ant-btn {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+  }
+
+  /* Date picker enhancements */
+  .ant-picker {
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      border-color: #40a9ff;
+    }
+  }
+
+  /* small responsive tweaks */
+  @media (max-width: 900px) {
+    .av-hero-card .ant-row { 
+      flex-direction: column;
+    }
+    
+    .av-hero-stats { 
+      margin-top: 12px;
+    }
+    
+    .av-topbar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    
+    .av-topbar-right {
+      width: 100%;
+      justify-content: flex-start;
+    }
+  }
+  
+  .alerts { 
+    margin-top: 8px;
+  }
+  
+  .alert-card { 
+    display: flex; 
+    gap: 12px; 
+    background: linear-gradient(90deg,#fff7ed,#fff1f2); 
+    padding: 12px; 
+    border-radius: 10px; 
+    align-items: center;
+  }
+  
+  .alert-title { 
+    font-weight: 700; 
+    color: #7c2d12;
+  }
+  
+  .alert-count { 
+    font-weight: 800; 
+    font-size: 20px; 
+    color: #b91c1c;
+  }
+  
+  .alert-list { 
+    margin-left: auto; 
+    display: flex; 
+    gap: 8px;
+  }
+  
+  .alert-item { 
+    padding: 8px 10px; 
+    background: #fff; 
+    border-radius: 8px; 
+    box-shadow: 0 6px 16px rgba(2,6,23,0.04); 
+    min-width: 160px;
+  }
+  
+  .alert-item-name { 
+    font-weight: 600;
+  }
+  
+  .alert-item-meta { 
+    font-size: 12px; 
+    color: #6b7280;
+  }
+}
+
+@media (max-width: 900px) {
+  .modern-panels { 
+    flex-direction: column;
+  }
+}

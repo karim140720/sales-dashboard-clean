@@ -1,0 +1,158 @@
+/* Data Status Badge Styles */
+.data-status-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #666;
+  transition: all 0.3s ease;
+}
+
+.data-status-badge:hover {
+  border-color: #d0d0d0;
+  background: linear-gradient(135deg, #f0f2f5 0%, #e8eaed 100%);
+}
+
+.status-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-indicator.fresh {
+  color: #4caf50;
+}
+
+.status-indicator.fresh .status-icon {
+  animation: pulse-green 2s infinite;
+}
+
+.status-indicator.cached {
+  color: #ff9800;
+}
+
+.status-indicator.cached .status-icon {
+  animation: pulse-orange 2s infinite;
+}
+
+.status-icon {
+  font-size: 1rem;
+  display: inline-block;
+}
+
+.status-text {
+  display: inline-block;
+}
+
+.last-updated {
+  color: #888;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.cache-notice {
+  padding: 2px 6px;
+  background: #fff3cd;
+  border-radius: 3px;
+  color: #ff9800;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: help;
+}
+
+.refresh-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 1.1rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.refresh-button:hover {
+  background: rgba(0, 0, 0, 0.05);
+  transform: rotate(90deg);
+  transition: transform 0.3s ease;
+}
+
+.refresh-button:active {
+  transform: rotate(180deg);
+}
+
+/* Animations */
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes pulse-orange {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .data-status-badge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .status-content {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .last-updated {
+    width: 100%;
+  }
+
+  .refresh-button {
+    align-self: flex-end;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .data-status-badge {
+    background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+    border-color: #404040;
+    color: #aaa;
+  }
+
+  .data-status-badge:hover {
+    border-color: #505050;
+    background: linear-gradient(135deg, #333333 0%, #282828 100%);
+  }
+
+  .last-updated {
+    color: #888;
+  }
+
+  .cache-notice {
+    background: #4a3a1a;
+    color: #ffa726;
+  }
+
+  .refresh-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}

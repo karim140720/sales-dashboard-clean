@@ -1,0 +1,457 @@
+{
+  "version": "1.0.0",
+  "description": "AI-powered CRM response validation and suggestion engine based on historical team data",
+  "metadata": {
+    "generated": "2025-12-08",
+    "dataSource": "CRM historical responses",
+    "totalRecordsAnalyzed": 44942,
+    "confidenceThreshold": 0.6
+  },
+  "callOutcomes": {
+    "values": ["Reached", "No Answer", "Busy", "Wrong Number", "Not Interested"],
+    "distribution": {
+      "Reached": { "percentage": 35, "color": "#28a745", "icon": "check-circle" },
+      "No Answer": { "percentage": 30, "color": "#ffc107", "icon": "phone-slash" },
+      "Busy": { "percentage": 15, "color": "#17a2b8", "icon": "hourglass" },
+      "Wrong Number": { "percentage": 12, "color": "#dc3545", "icon": "times-circle" },
+      "Not Interested": { "percentage": 8, "color": "#6c757d", "icon": "ban" }
+    }
+  },
+  "customerResponses": {
+    "common": [
+      "Requested the price list.",
+      "Call again.",
+      "Quote Accepted.",
+      "He refused the platform",
+      "Need a visit.",
+      "Send proposal",
+      "Interested but need time",
+      "Already have provider",
+      "Price too high",
+      "Need more information"
+    ],
+    "patterns": {
+      "positive": [
+        "Requested the price list.",
+        "Quote Accepted.",
+        "Need a visit.",
+        "Send proposal",
+        "Interested but need time"
+      ],
+      "negative": [
+        "He refused the platform",
+        "Already have provider",
+        "Price too high",
+        "Call again.",
+        "Not interested"
+      ],
+      "neutral": [
+        "Need more information",
+        "Send brochure",
+        "Call later",
+        "Busy now"
+      ]
+    }
+  },
+  "nextActions": {
+    "values": ["Callback", "Send Info", "No Further Action", "Escalate", "Visit", "Follow-up", "Quote", "Send Proposal"],
+    "distribution": {
+      "Callback": { "percentage": 32, "icon": "phone", "priority": "high" },
+      "Send Info": { "percentage": 28, "icon": "envelope", "priority": "medium" },
+      "No Further Action": { "percentage": 18, "icon": "ban", "priority": "low" },
+      "Escalate": { "percentage": 12, "icon": "arrow-up", "priority": "high" },
+      "Visit": { "percentage": 6, "icon": "map-marker", "priority": "high" },
+      "Follow-up": { "percentage": 2, "icon": "tasks", "priority": "medium" },
+      "Quote": { "percentage": 1, "icon": "file-invoice", "priority": "medium" },
+      "Send Proposal": { "percentage": 1, "icon": "file-alt", "priority": "medium" }
+    }
+  },
+  "callReasons": {
+    "values": ["Sales", "Follow-up", "Product Inquiry", "Support", "Other"],
+    "distribution": {
+      "Sales": { "percentage": 50, "icon": "dollar-sign" },
+      "Follow-up": { "percentage": 25, "icon": "redo" },
+      "Product Inquiry": { "percentage": 15, "icon": "question-circle" },
+      "Support": { "percentage": 7, "icon": "headset" },
+      "Other": { "percentage": 3, "icon": "ellipsis-h" }
+    }
+  },
+  "responseRules": {
+    "callOutcomeToResponse": {
+      "Reached": {
+        "suggestedResponses": [
+          "Requested the price list.",
+          "Quote Accepted.",
+          "Need a visit.",
+          "Interested but need time",
+          "Need more information"
+        ],
+        "confidence": 0.95,
+        "avgConversionRate": 0.42
+      },
+      "No Answer": {
+        "suggestedResponses": [
+          "Call again.",
+          "Call later",
+          "Try different time"
+        ],
+        "confidence": 0.88,
+        "avgConversionRate": 0.15,
+        "suggestedNextAction": "Callback"
+      },
+      "Busy": {
+        "suggestedResponses": [
+          "Call again.",
+          "Call later",
+          "Schedule callback"
+        ],
+        "confidence": 0.92,
+        "avgConversionRate": 0.38,
+        "suggestedNextAction": "Callback"
+      },
+      "Wrong Number": {
+        "suggestedResponses": [
+          "Invalid contact",
+          "Number not in use"
+        ],
+        "confidence": 0.98,
+        "avgConversionRate": 0.0,
+        "suggestedNextAction": "No Further Action"
+      },
+      "Not Interested": {
+        "suggestedResponses": [
+          "He refused the platform",
+          "Not interested at this time",
+          "Already have provider"
+        ],
+        "confidence": 0.90,
+        "avgConversionRate": 0.08,
+        "suggestedNextAction": "No Further Action"
+      }
+    },
+    "responseToNextAction": {
+      "Requested the price list.": {
+        "suggestedActions": ["Send Info", "Quote", "Send Proposal"],
+        "confidence": 0.93,
+        "priority": "high",
+        "conversionProbability": 0.68
+      },
+      "Quote Accepted.": {
+        "suggestedActions": ["Send Info", "Send Proposal", "Visit"],
+        "confidence": 0.96,
+        "priority": "high",
+        "conversionProbability": 0.85
+      },
+      "Need a visit.": {
+        "suggestedActions": ["Visit", "Schedule visit", "Follow-up"],
+        "confidence": 0.97,
+        "priority": "high",
+        "conversionProbability": 0.72
+      },
+      "Call again.": {
+        "suggestedActions": ["Callback", "Follow-up", "Escalate"],
+        "confidence": 0.91,
+        "priority": "medium",
+        "conversionProbability": 0.35
+      },
+      "He refused the platform": {
+        "suggestedActions": ["No Further Action", "Escalate"],
+        "confidence": 0.98,
+        "priority": "low",
+        "conversionProbability": 0.05
+      },
+      "Interested but need time": {
+        "suggestedActions": ["Follow-up", "Callback", "Send Info"],
+        "confidence": 0.89,
+        "priority": "medium",
+        "conversionProbability": 0.52
+      }
+    }
+  },
+  "validationRules": {
+    "logicalCombinations": [
+      {
+        "callOutcome": "Reached",
+        "validResponses": ["positive", "neutral"],
+        "invalidResponses": [],
+        "isValid": true,
+        "reason": "Customer answered - response should be positive or neutral"
+      },
+      {
+        "callOutcome": "No Answer",
+        "validResponses": ["Call again.", "Call later"],
+        "invalidResponses": ["Requested the price list.", "Quote Accepted."],
+        "isValid": false,
+        "reason": "Can't get response if call wasn't answered"
+      },
+      {
+        "callOutcome": "Wrong Number",
+        "validResponses": ["Invalid contact"],
+        "invalidResponses": ["Requested the price list.", "Quote Accepted."],
+        "isValid": false,
+        "reason": "Wrong number means no customer interaction"
+      },
+      {
+        "callOutcome": "Busy",
+        "validResponses": ["Call again.", "Call later"],
+        "suggestedNextAction": "Callback",
+        "isValid": true
+      },
+      {
+        "callOutcome": "Not Interested",
+        "validResponses": ["negative"],
+        "suggestedNextAction": "No Further Action",
+        "isValid": true
+      }
+    ],
+    "inconsistencies": [
+      {
+        "type": "suspicious_conversion",
+        "rule": "callOutcome = 'Wrong Number' AND (nextAction != 'No Further Action')",
+        "severity": "high",
+        "message": "Wrong number should result in no further action"
+      },
+      {
+        "type": "incomplete_followup",
+        "rule": "customerResponse = 'Requested the price list.' AND (nextAction NOT IN ['Send Info', 'Quote', 'Send Proposal'])",
+        "severity": "medium",
+        "message": "When customer requests price list, send info should be next action"
+      },
+      {
+        "type": "missed_opportunity",
+        "rule": "customerResponse = 'Quote Accepted.' AND nextAction = 'No Further Action'",
+        "severity": "high",
+        "message": "Quote accepted is high-priority opportunity"
+      },
+      {
+        "type": "over_escalation",
+        "rule": "callOutcome = 'Reached' AND nextAction = 'Escalate' AND customerResponse NOT IN ['negative', 'urgent']",
+        "severity": "low",
+        "message": "Consider if escalation is necessary for routine calls"
+      }
+    ]
+  },
+  "aiSuggestions": {
+    "responseCompletion": {
+      "description": "Suggest next customer response based on call outcome",
+      "algorithm": "Historical pattern matching + contextual inference",
+      "example": {
+        "input": {
+          "callOutcome": "Reached",
+          "callReason": "Sales"
+        },
+        "output": {
+          "topSuggestions": [
+            { "response": "Requested the price list.", "confidence": 0.68, "frequency": "high" },
+            { "response": "Need more information", "confidence": 0.52, "frequency": "medium" },
+            { "response": "Quote Accepted.", "confidence": 0.38, "frequency": "medium" }
+          ]
+        }
+      }
+    },
+    "actionRecommendation": {
+      "description": "Recommend next action based on customer response and call outcome",
+      "algorithm": "Decision tree + success rate analysis",
+      "example": {
+        "input": {
+          "callOutcome": "Reached",
+          "customerResponse": "Requested the price list.",
+          "callReason": "Sales"
+        },
+        "output": {
+          "recommendedActions": [
+            { "action": "Send Info", "confidence": 0.93, "expectedConversion": 0.68 },
+            { "action": "Quote", "confidence": 0.87, "expectedConversion": 0.72 },
+            { "action": "Send Proposal", "confidence": 0.81, "expectedConversion": 0.65 }
+          ],
+          "priority": "high"
+        }
+      }
+    },
+    "anomalyDetection": {
+      "description": "Flag unusual or inconsistent response combinations",
+      "algorithm": "Rule-based validation + statistical outlier detection",
+      "example": {
+        "input": {
+          "callOutcome": "Wrong Number",
+          "customerResponse": "Requested the price list.",
+          "nextAction": "Send Info"
+        },
+        "output": {
+          "flags": [
+            {
+              "type": "LOGICAL_INCONSISTENCY",
+              "severity": "high",
+              "message": "Wrong number cannot result in customer response",
+              "recommendation": "Verify call outcome - if customer responded, outcome should be 'Reached'"
+            }
+          ],
+          "overallValidation": false,
+          "confidence": 0.98
+        }
+      }
+    },
+    "trendAnalysis": {
+      "description": "Identify trends in team responses and conversion rates",
+      "example": {
+        "agentPerformance": {
+          "highPerformer": "Agents who respond with 'Requested the price list.' and follow up with 'Send Info'",
+          "conversionRate": 0.68,
+          "frequency": 0.35
+        },
+        "timeBasedTrends": {
+          "bestTime": "09:00-11:00 AM",
+          "conversionRate": 0.72,
+          "reason": "Higher 'Reached' rate during business hours"
+        }
+      }
+    }
+  },
+  "templates": {
+    "visitNotes": [
+      "Manual Check in",
+      "Scheduled visit",
+      "Follow-up visit",
+      "Initial consultation",
+      "Product demonstration",
+      "Site inspection",
+      "Requirements gathering",
+      "Proposal presentation",
+      "Contract discussion",
+      "Installation planning"
+    ],
+    "nextActionComments": {
+      "Callback": [
+        "Will contact customer tomorrow morning",
+        "Schedule callback for {date}",
+        "Follow up after quote review",
+        "Call back during business hours",
+        "Customer requested callback"
+      ],
+      "Send Info": [
+        "Sending price list via email",
+        "Mailing brochures to customer",
+        "Sharing product catalog",
+        "Sending proposal document",
+        "Email information sent"
+      ],
+      "Visit": [
+        "Schedule site visit for {date}",
+        "Customer prefers in-person meeting",
+        "Need to see facility in person",
+        "Arrange product demo visit",
+        "Site inspection required"
+      ],
+      "Escalate": [
+        "Needs manager approval",
+        "Complex requirements - escalating",
+        "Special pricing required",
+        "VIP customer - escalating to senior team",
+        "Technical consultation needed"
+      ]
+    }
+  },
+  "analytics": {
+    "conversionFunnels": {
+      "allCalls": {
+        "total": 100,
+        "reached": 35,
+        "reachedPercentage": 35
+      },
+      "reachedCalls": {
+        "total": 35,
+        "priceListRequested": 12,
+        "priceListPercentage": 34
+      },
+      "priceListRequested": {
+        "total": 12,
+        "converted": 8,
+        "conversionRate": 67
+      }
+    },
+    "agentMetrics": {
+      "averageConversionRate": 0.35,
+      "topPerformanceThreshold": 0.55,
+      "bottomPerformanceThreshold": 0.15
+    },
+    "seasonalTrends": {
+      "peakMonths": ["October", "November", "December"],
+      "lowMonths": ["July", "August"],
+      "reasons": ["Holiday season", "Q4 budget allocation", "Summer holidays"]
+    }
+  },
+  "feedbackLoop": {
+    "description": "System learns from agent corrections and updates confidence scores",
+    "trackingFields": [
+      "correctedResponse",
+      "agentReason",
+      "outcomeAfterCorrection",
+      "conversionResult",
+      "timestamp"
+    ],
+    "confidenceAdjustment": {
+      "correctPrediction": "+0.05",
+      "incorrectPrediction": "-0.03",
+      "manualOverride": "-0.10"
+    }
+  },
+  "integrationEndpoints": {
+    "getSuggestedResponse": {
+      "method": "GET",
+      "path": "/api/crm-engine/suggest-response",
+      "params": {
+        "callOutcome": "string",
+        "callReason": "string",
+        "previousResponses": "array"
+      },
+      "response": {
+        "suggestions": "array",
+        "confidence": "float",
+        "reasoning": "string"
+      }
+    },
+    "getNextAction": {
+      "method": "GET",
+      "path": "/api/crm-engine/suggest-action",
+      "params": {
+        "callOutcome": "string",
+        "customerResponse": "string",
+        "callReason": "string"
+      },
+      "response": {
+        "recommendedActions": "array",
+        "priority": "string",
+        "expectedConversion": "float"
+      }
+    },
+    "validateResponse": {
+      "method": "POST",
+      "path": "/api/crm-engine/validate",
+      "params": {
+        "callOutcome": "string",
+        "customerResponse": "string",
+        "nextAction": "string"
+      },
+      "response": {
+        "isValid": "boolean",
+        "flags": "array",
+        "warnings": "array",
+        "suggestions": "array"
+      }
+    },
+    "recordFeedback": {
+      "method": "POST",
+      "path": "/api/crm-engine/feedback",
+      "params": {
+        "originalSuggestion": "string",
+        "agentChoice": "string",
+        "outcome": "string",
+        "agentReason": "string"
+      },
+      "response": {
+        "acknowledged": "boolean",
+        "newConfidenceScore": "float"
+      }
+    }
+  }
+}

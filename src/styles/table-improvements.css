@@ -1,0 +1,385 @@
+/* Modern Table Improvements */
+
+/* Zebra striping for better readability */
+.table tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+.table tbody tr:hover {
+  background-color: #f0f0f0;
+}
+
+/* Sticky header for scrollable tables */
+.table-wrapper {
+  position: relative;
+  overflow: auto;
+  max-height: 600px;
+}
+
+.table thead {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Better spacing in table cells */
+.table th,
+.table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  font-weight: 600;
+  color: #333;
+  background: white;
+  border-bottom: 2px solid #ddd;
+  user-select: none;
+}
+
+.table td {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Highlight on column hover */
+.table th:hover,
+.table td:hover {
+  background-color: #fafafa;
+}
+
+/* Sticky first column for large tables */
+.table td:first-child,
+.table th:first-child {
+  position: sticky;
+  left: 0;
+  background-color: white;
+  z-index: 9;
+}
+
+.table tbody tr:nth-child(odd) td:first-child {
+  background-color: #f9f9f9;
+}
+
+/* Better action cell styling */
+.table-cell-actions {
+  text-align: center;
+  white-space: nowrap;
+  width: 100px;
+}
+
+.table-cell-status {
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge.active {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-badge.inactive {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status-badge.pending {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.status-badge.success {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.status-badge.warning {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.status-badge.error {
+  background: #ffebee;
+  color: #b71c1c;
+}
+
+/* Table row highlighting */
+.table tbody tr.selected {
+  background-color: #e3f2fd !important;
+}
+
+.table tbody tr.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Empty state */
+.table-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #999;
+  background: #f9f9f9;
+}
+
+.table-empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.table-empty-text {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.table-empty-subtext {
+  font-size: 0.875rem;
+  color: #bbb;
+}
+
+/* Loading state */
+.table-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px 8px;
+  }
+
+  /* Hide less important columns on mobile */
+  .table-col-desktop {
+    display: none;
+  }
+
+  /* Stack actions on mobile */
+  .table-cell-actions {
+    width: auto;
+  }
+
+  /* Make first column wider on mobile */
+  .table td:first-child,
+  .table th:first-child {
+    min-width: 120px;
+  }
+
+  /* Reduce sticky column background transitions */
+  .table td:first-child {
+    background-color: white !important;
+  }
+
+  .table tbody tr:nth-child(odd) td:first-child {
+    background-color: white !important;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  .table {
+    font-size: 0.85rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 6px;
+  }
+
+  .table-cell-status {
+    display: none;
+  }
+
+  .status-badge {
+    padding: 2px 6px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .table-wrapper {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .table thead {
+    position: relative;
+    top: auto;
+  }
+
+  .table td:first-child,
+  .table th:first-child {
+    position: relative;
+    left: auto;
+  }
+
+  .table-cell-actions,
+  .table-col-no-print {
+    display: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .table {
+    color: #ddd;
+  }
+
+  .table tbody tr:nth-child(odd) {
+    background-color: #2a2a2a;
+  }
+
+  .table tbody tr:hover {
+    background-color: #333;
+  }
+
+  .table thead {
+    background-color: #2a2a2a;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .table th {
+    color: #ddd;
+    border-bottom-color: #404040;
+    background: #2a2a2a;
+  }
+
+  .table th:hover,
+  .table td:hover {
+    background-color: #333;
+  }
+
+  .table td {
+    border-bottom-color: #333;
+    color: #aaa;
+  }
+
+  .table td:first-child,
+  .table th:first-child {
+    background-color: #2a2a2a;
+  }
+
+  .table tbody tr:nth-child(odd) td:first-child {
+    background-color: #2a2a2a;
+  }
+
+  .table tbody tr.selected {
+    background-color: #1a3a52 !important;
+  }
+
+  .status-badge.active {
+    background: #1b5e20;
+    color: #b7e0b7;
+  }
+
+  .status-badge.inactive {
+    background: #5e0f0f;
+    color: #ff8a8a;
+  }
+
+  .status-badge.pending {
+    background: #5d4037;
+    color: #ffb74d;
+  }
+
+  .table-empty {
+    background: #2a2a2a;
+    color: #666;
+  }
+
+  .table-empty-icon {
+    opacity: 0.3;
+  }
+
+  .table-empty-subtext {
+    color: #555;
+  }
+}
+
+/* Accessibility improvements */
+.table thead th {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  transition: outline-color 0.2s ease;
+}
+
+.table thead th:focus-visible {
+  outline-color: #4caf50;
+  outline-offset: -2px;
+}
+
+.table tbody tr:focus-visible {
+  outline: 2px solid #4caf50;
+  outline-offset: -2px;
+}
+
+/* Keyboard navigation highlight */
+.table tbody tr:focus {
+  background-color: #e8f5e9;
+}
+
+@media (prefers-color-scheme: dark) {
+  .table tbody tr:focus {
+    background-color: #1b5e20;
+  }
+}
+
+/* Animation for smooth row transitions */
+@supports (animation: fadeIn) {
+  .table tbody tr {
+    animation: fadeIn 0.3s ease-in;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  .table td:first-child,
+  .table th:first-child {
+    border-right: 2px solid currentColor;
+  }
+
+  .table thead {
+    border-bottom: 3px solid currentColor;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr {
+    animation: none;
+  }
+
+  .table th:hover,
+  .table td:hover {
+    transition: none;
+  }
+}

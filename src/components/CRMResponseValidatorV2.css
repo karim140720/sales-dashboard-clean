@@ -1,0 +1,327 @@
+.crm-validator-v2 {
+  padding: 0;
+}
+
+/* Header Styling */
+.bg-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white !important;
+}
+
+/* Status Badge */
+.status-badge .badge {
+  font-size: 1rem !important;
+  padding: 0.5rem 1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Suggestions Grid */
+.suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.suggestion-card {
+  padding: 1.25rem;
+  border: 2px solid #e9ecef;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #f8f9fa;
+  position: relative;
+  overflow: hidden;
+}
+
+.suggestion-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+  pointer-events: none;
+}
+
+.suggestion-card:hover {
+  border-color: #0d6efd;
+  background-color: #e7f1ff;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(13, 110, 253, 0.15);
+}
+
+.suggestion-card:hover::before {
+  left: 100%;
+}
+
+.suggestion-card.selected {
+  border-color: #28a745;
+  background: linear-gradient(135deg, #d1e7dd 0%, #c3e6cb 100%);
+  border-width: 3px;
+  box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1);
+}
+
+.suggestion-card.action-card {
+  border-left: 5px solid transparent;
+}
+
+.suggestion-card.action-card:hover {
+  border-left-color: #0d6efd;
+}
+
+.suggestion-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #212529;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.suggestion-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.suggestion-stats small {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.suggestion-stats .badge {
+  margin-left: auto;
+}
+
+/* Card Styling */
+.crm-validator-v2 .card {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  overflow: hidden;
+}
+
+.crm-validator-v2 .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: default;
+}
+
+.crm-validator-v2 .card-header.cursor-pointer {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.crm-validator-v2 .card-header.cursor-pointer:hover {
+  background-color: #e9ecef;
+}
+
+.crm-validator-v2 .card-body {
+  padding: 1.5rem;
+}
+
+/* Alert Styling */
+.crm-validator-v2 .alert {
+  border-radius: 0.375rem;
+  border: none;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.crm-validator-v2 .alert-danger {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+.crm-validator-v2 .alert-warning {
+  background-color: #fff3cd;
+  color: #664d03;
+}
+
+.crm-validator-v2 .alert-info {
+  background-color: #cfe2ff;
+  color: #084298;
+}
+
+.crm-validator-v2 .alert-success {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+/* Badge Styling */
+.crm-validator-v2 .badge {
+  padding: 0.4rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 0.25rem;
+}
+
+/* List Group */
+.crm-validator-v2 .list-group-item {
+  border: 1px solid #dee2e6;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.crm-validator-v2 .list-group-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Progress Bar */
+.crm-validator-v2 .progress {
+  height: 2rem;
+  border-radius: 0.5rem;
+  background-color: #e9ecef;
+  overflow: hidden;
+}
+
+.crm-validator-v2 .progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 0.95rem;
+}
+
+/* Icons */
+.crm-validator-v2 svg {
+  transition: transform 0.2s;
+}
+
+.crm-validator-v2 .card-header:hover svg {
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .suggestions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .suggestion-card {
+    padding: 1rem;
+  }
+
+  .suggestion-title {
+    font-size: 0.95rem;
+  }
+
+  .crm-validator-v2 .card-body {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .suggestion-stats {
+    font-size: 0.8rem;
+  }
+
+  .suggestion-card {
+    padding: 0.75rem;
+  }
+}
+
+/* Accessibility */
+.suggestion-card:focus-visible {
+  outline: 3px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+/* Animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.suggestion-card {
+  animation: slideIn 0.3s ease-out;
+}
+
+.suggestion-card:nth-child(1) { animation-delay: 0.05s; }
+.suggestion-card:nth-child(2) { animation-delay: 0.1s; }
+.suggestion-card:nth-child(3) { animation-delay: 0.15s; }
+.suggestion-card:nth-child(4) { animation-delay: 0.2s; }
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .suggestion-card {
+    background-color: #343a40;
+    border-color: #495057;
+    color: #f8f9fa;
+  }
+
+  .suggestion-card:hover {
+    background-color: #495057;
+    border-color: #0d6efd;
+  }
+
+  .suggestion-card.selected {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+    border-color: #40916c;
+  }
+
+  .suggestion-title {
+    color: #f8f9fa;
+  }
+
+  .crm-validator-v2 .card {
+    background-color: #343a40;
+    border-color: #495057;
+    color: #f8f9fa;
+  }
+
+  .crm-validator-v2 .card-header {
+    background-color: #495057;
+    border-color: #495057;
+  }
+
+  .crm-validator-v2 .card-header.cursor-pointer:hover {
+    background-color: #5a6268;
+  }
+}
+
+/* Loading State */
+.crm-validator-v2.loading {
+  position: relative;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.crm-validator-v2.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  margin-left: -20px;
+  border: 4px solid #dee2e6;
+  border-top-color: #0d6efd;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "products": [
+    {
+      "id": "mattress",
+      "keywords": ["مرتبة", "mattress", "mattresses", "mattress thickness", "mattress size", "comfortable bed", "bed mattress"],
+      "excludeKeywords": ["next to the bed", "beside the bed", "near the bed"],
+      "name": "مراتب بسمك 13 سم على الأقل بحجم مناسب (من 90×190 إلى 220×220)",
+      "description": "مراتب جديدة",
+      "category": "furniture"
+    },
+    {
+      "id": "pillow_case",
+      "keywords": ["وسادة", "pillow", "كيس مخدة", "pillow case", "غطاء وسادة"],
+      "name": "أغطية وسائد ووسائد",
+      "description": "أغطية وسائد ووسائد",
+      "category": "bedding"
+    },
+    {
+      "id": "towel",
+      "keywords": ["منشفة", "towel", "مناشف", "hand towel", "bath towel", "face towel"],
+      "name": "مناشف أحجام مختلفة",
+      "description": "مناشف",
+      "category": "linens"
+    },
+    {
+      "id": "bed_sheets",
+      "keywords": ["شرشف", "bed sheet", "sheets", "bedsheets", "مفارش", "bed cover", "mattress cover"],
+      "excludeKeywords": ["toilet seat cover", "toilet cover", "seat cover"],
+      "name": "شراشف للمفارش بأحجام مختلفة (200×100 إلى 280×280 سم)",
+      "description": "شراشف",
+      "category": "linens"
+    },
+    {
+      "id": "duvet_cover",
+      "keywords": ["لحاف", "duvet", "cover", "comforter", "كيس لحاف", "غطاء لحاف"],
+      "name": "أكياس اللحاف باحجام مختلفة",
+      "description": "أكياس اللحاف",
+      "category": "bedding"
+    },  
+    {
+      "id": "mattress_protector",
+      "keywords": ["واقي مرتبة", "mattress protector", "واقي", "mattress cover"],
+      "name": "واقي مرتبة مطاطي",
+      "description": "واقي المرتبة المطاط",
+      "category": "bedding"
+    },
+    {
+      "id": "shampoo",
+      "keywords": ["شامبو", "shampoo", "shampoo bottle", "shampoo 20ml", "shampoo 30ml", "hair shampoo"],
+      "excludeKeywords": [],
+      "name": "شامبو (20 مل - 30 مل)",
+      "description": "شامبو",
+      "category": "amenities"
+    },
+    {
+      "id": "soap",
+      "keywords": ["صابون", "soap", "صابون يد", "hand soap", "صابون يدين", "bar soap"],
+      "name": "صابون لليدين",
+      "description": "صابون اليدين",
+      "category": "amenities"
+    },
+    {
+      "id": "shower_gel",
+      "keywords": ["جل استحمام", "shower gel", "body wash", "استحمام"],
+      "name": "جل استحمام (20 مل - 30 مل)",
+      "description": "جل الاستحمام",
+      "category": "amenities"
+    },
+    {
+      "id": "body_lotion",
+      "keywords": ["كريم جسم", "body lotion", "lotion", "مرطب"],
+      "name": "كريم مرطب للجسم (20 مل - 30 مل)",
+      "description": "كريم الجسم",
+      "category": "amenities"
+    },
+    {
+      "id": "sanitizer",
+      "keywords": ["معقم", "sanitizer", "معقم يد", "hand sanitizer", "مطهر", "disinfectant"],
+      "name": "معقم ومطهر للأسطح والأيدي",
+      "description": "معقم اليدين والمطهرات",
+      "category": "cleaning"
+    },
+    {
+      "id": "dish_soap",
+      "keywords": ["صابون صحون", "dish soap", "washing liquid", "صابون غسيل", "liquid soap"],
+      "name": "صابون لغسيل الصحون والأطباق",
+      "description": "صابون الصحون",
+      "category": "cleaning"
+    },
+    {
+      "id": "toilet_paper",
+      "keywords": ["ورق تواليت", "toilet paper", "toilet tissue", "مناديل حمام", "tissue"],
+      "name": "مناديل ورقية",
+      "description": "مناديل ورقية",
+      "category": "paper"
+    },
+    {
+      "id": "paper_towels",
+      "keywords": ["مناديل", "paper towels", "مناديل ورق", "tissue", "napkins"],
+      "name": "مناديل ورقية",
+      "description": "مناديل ورقية",
+      "category": "paper"
+    },
+    {
+      "id": "bottled_water",
+      "keywords": ["مياه معبأة", "bottled water", "مياه", "water", "beverages", "مشروبات"],
+      "name": "مياه شرب معبأة",
+      "description": "مياه معبأة",
+      "category": "beverages"
+    },
+    {
+      "id": "coffee",
+      "keywords": ["قهوة", "coffee", "espresso", "americana", "turkey", "saudi coffee"],
+      "name": "قهوة",
+      "description": "منتجات القهوة",
+      "category": "beverages"
+    },
+    {
+      "id": "bleach_detergent",
+      "keywords": ["كلور", "bleach", "كلوراكس", "مبيض", "chlorine", "whitener"],
+      "name": "كلور ومبيض",
+      "description": "كلور ومنظفات التبييض",
+      "category": "cleaning"
+    },
+    {
+      "id": "floor_cleaner",
+      "keywords": ["مطهر أرضيات", "floor cleaner", "مطهر", "disinfectant", "عطور الأرضيات"],
+      "name": "مطهر ومعقم",
+      "description": "مطهرات الأرضيات",
+      "category": "cleaning"
+    },
+    {
+      "id": "glass_cleaner",
+      "keywords": ["ملمع زجاج", "glass cleaner", "window cleaner", "منظف زجاج", "ملمع"],
+      "name": "منظف وملمع زجاج",
+      "description": "منظف وملمع زجاج",
+      "category": "cleaning"
+    },
+    {
+      "id": "hand_wash",
+      "keywords": ["غسول يد", "hand wash", "soap dispenser", "صابون سائل", "liquid soap"],
+      "name": "صابون سائل لغسل اليدين",
+      "description": "غسول الصابون السائل",
+      "category": "cleaning"
+    },
+    {
+      "id": "air_freshener",
+      "keywords": ["معطر", "air freshener", "معطر جو", "طيب", "fragrance", "room spray"],
+      "name": "معطرات",
+      "description": "معطرات الجو والهواء",
+      "category": "cleaning"
+    },
+    {
+      "id": "laundry_detergent",
+      "keywords": ["غسيل", "laundry", "detergent", "منظف ملابس", "washing powder", "بودرة"],
+      "name": "منظفات ومواد غسيل",
+      "description": "منظفات الغسيل",
+      "category": "cleaning"
+    },
+    {
+      "id": "waste_bags",
+      "keywords": ["أكياس نفايات", "waste bags", "garbage bags", "أكياس", "trash bags"],
+      "name": "أكياس نفايات",
+      "description": "أكياس النفايات",
+      "category": "cleaning"
+    },
+    {
+      "id": "disposable_cups",
+      "keywords": ["أكواب", "cups", "disposable cups", "أكواب ورق", "paper cups"],
+      "name": "أكواب ورقية",
+      "description": "أكواب ورقية للقهوة",
+      "category": "disposable"
+    },
+    {
+      "id": "slippers",
+      "keywords": ["سلبر", "slippers", "نعال", "slipper", "footwear"],
+      "name": "سلبر",
+      "description": "سلبر",
+      "category": "amenities"
+    },
+    {
+      "id": "dental_kit",
+      "keywords": ["فرشة اسنان", "toothbrush", "dental kit", "طقم اسنان", "oral hygiene"],
+      "name": "مجموعة عناية بالأسنان",
+      "description": "طقم الأسنان والنظافة",
+      "category": "amenities"
+    },
+    {
+      "id": "room_amenities",
+      "keywords": ["تجهيزات", "amenities", "essentials", "تجهيزات الغرفة", "room setup"],
+      "name": "تجهيزات أساسية للغرف",
+      "description": "تجهيزات أساسية للغرف",
+      "category": "amenities"
+    },
+    {
+      "id": "tv",
+      "keywords": ["تلفاز", "tv", "television", "شاشة", "screen", "flat screen"],
+      "name": "شاشات مسطحة",
+      "description": "أجهزة تلفاز",
+      "category": "electronics"
+    },
+    {
+      "id": "safe",
+      "keywords": ["خزنة", "safe", "deposit box", "خزنة امان", "security box", "safety deposit box"],
+      "excludeKeywords": ["safely", "storing safely", "safe storage", "store safely"],
+      "name": "خزنات أمان",
+      "description": "خزنات أمان",
+      "category": "security"
+    },
+    {
+      "id": "iron_board",
+      "keywords": ["مكواة", "iron", "ironing board", "طاولة كي", "ironing"],
+      "name": "مكواة بخار وطاولة كي",
+      "description": "مكواة وطاولة كي",
+      "category": "appliances"
+    },
+    {
+      "id": "hvac",
+      "keywords": ["تكييف", "air conditioning", "hvac", "cooling", "climate"],
+      "name": "أجهزة تكييف منفصلة",
+      "description": "أجهزة تكييف",
+      "category": "hvac"
+    },
+    {
+      "id": "fridge",
+      "keywords": ["ثلاجة", "refrigerator", "fridge", "mini bar", "cooling"],
+      "name": "ثلاجات صغيرة وميني بار",
+      "description": "ثلاجات وميني بار",
+      "category": "appliances"
+    },
+    {
+      "id": "curtains",
+      "keywords": ["ستارة", "curtain", "blinds", "معتمات", "window treatment"],
+      "name": "ستائر",
+      "description": "ستائر ومعتمات",
+      "category": "window"
+    },
+    {
+      "id": "coffee_maker",
+      "keywords": ["قهوة", "coffee", "maker", "kettle", "ماكينة", "brew"],
+      "name": "ماكينة قهوة أو غلاية",
+      "description": "أدوات القهوة والشاي",
+      "category": "appliances"
+    },
+    {
+      "id": "phone",
+      "keywords": ["هاتف", "phone", "telephone", "اتصال", "landline", "phone device", "telephone device"],
+      "excludeKeywords": ["phone number", "phone numbers", "emergency phone number", "posted phone", "phone numbers must"],
+      "name": "هواتف مخصصة للغرف",
+      "description": "أجهزة هاتف",
+      "category": "electronics"
+    },
+    {
+      "id": "wardrobe",
+      "keywords": ["خزانة", "wardrobe", "closet", "كابينات", "storage"],
+      "name": "خزائن ملابس",
+      "description": "خزائن",
+      "category": "furniture"
+    },
+    {
+      "id": "mirror",
+      "keywords": ["مرآة", "mirror", "reflection", "looking glass"],
+      "name": "مرايا",
+      "description": "مرايا للغرف",
+      "category": "furniture"
+    },
+    {
+      "id": "bidet",
+      "keywords": ["bidet", "bathroom", "toilet accessory"],
+      "name": "bidet",
+      "description": "bidet",
+      "category": "bathroom"
+    },
+    {
+      "id": "shaving_kit",
+      "keywords": ["حلاقة", "shaving", "razor", "عدة حلاقة", "shaving kit"],
+      "name": "عدة الحلاقة",
+      "description": "عدة الحلاقة",
+      "category": "amenities"
+    },
+    {
+      "id": "hair_cap",
+      "keywords": ["غطاء راس", "hair cap", "shower cap", "غطاء شعر", "bathing cap"],
+      "name": "غطاء رأس للاستحمام",
+      "description": "غطاء الرأس",
+      "category": "amenities"
+    },
+    {
+      "id": "gloves",
+      "keywords": ["قفاز", "gloves", "disposable gloves", "قفاز اسود"],
+      "name": "قفازات للتنظيف والاستخدام الطبي",
+      "description": "القفازات",
+      "category": "cleaning"
+    },
+    {
+      "id": "wastebasket_pedal",
+      "keywords": ["سلة نفايات", "wastebasket", "waste basket", "foot-operated", "pedal-operated", "سلة نفايات بالقدم"],
+      "name": "سلة نفايات تشغيل بالقدم للحمامات والمكاتب",
+      "description": "سلة نفايات تشغيل بالقدم",
+      "category": "bathroom"
+    },
+    {
+      "id": "toilet_brush",
+      "keywords": ["فرشاة مرحاض", "toilet brush", "bathroom brush", "special brush", "cleaning brush", "فرشاة حمام"],
+      "name": "فرشاة خاصة لتنظيف المرحاض",
+      "description": "فرشاة تنظيف المرحاض",
+      "category": "bathroom"
+    },
+    {
+      "id": "facial_tissues",
+      "keywords": ["مناديل وجه", "facial tissues", "soft facial tissues", "tissue paper", "مناديل ورقية"],
+      "name": "مناديل ورقية",
+      "description": "مناديل ورقية للوجه",
+      "category": "paper"
+    },
+    {
+      "id": "hotel_towels",
+      "keywords": ["مناشف فندقية", "hotel towels", "hand towel", "bath towel", "face towel", "مناشف"],
+      "name": "مناشف بأحجام مختلفة",
+      "description": "مناشف فندقية",
+      "category": "linens"
+    },
+    {
+      "id": "toilet_paper",
+      "keywords": ["ورق تواليت", "toilet paper", "bathroom tissue", "toilet tissue", "مناديل حمام"],
+      "name": "مناديل ورقية للحمام",
+      "description": "ورق التواليت والمناديل",
+      "category": "paper"
+    },
+    {
+      "id": "shampoo_amenities",
+      "keywords": ["شامبو", "shampoo", "body care", "shampoo 20ml", "shampoo 30ml"],
+      "name": "شامبو باحجام مختلفة",
+      "description": "شامبو للحمامات",
+      "category": "amenities"
+    },
+    {
+      "id": "hand_soap",
+      "keywords": ["صابون يد", "hand soap", "soap dispenser", "personal hygiene soap", "صابون 20g"],
+      "name": "صابون لليدين بحجم مناسب",
+      "description": "صابون اليدين",
+      "category": "amenities"
+    },
+    {
+      "id": "body_lotion",
+      "keywords": ["كريم جسم", "body lotion", "lotion", "body cream", "كريم مرطب"],
+      "name": "كريم مرطب للجسم",
+      "description": "كريم الجسم",
+      "category": "amenities"
+    },
+    {
+      "id": "bottled_water",
+      "keywords": ["مياه معبأة", "bottled water", "water bottle", "330ml bottle", "200ml bottle", "مياه 330 مل"],
+      "name": "مياه شرب معبأة",
+      "description": "مياه معبأة",
+      "category": "beverages"
+    },
+    {
+      "id": "coffee_maker",
+      "keywords": ["ماكينة قهوة", "coffee maker", "capsule machine", "fresh coffee maker", "kettle"],
+      "name": "ماكينة قهوة أو غلاية",
+      "description": "أدوات القهوة والشاي",
+      "category": "appliances"
+    },
+    {
+      "id": "cups",
+      "keywords": ["أكواب", "cups", "glassware", "sufficient cups", "أكواب", "كؤوس"],
+      "name": "أكواب وكؤوس",
+      "description": "أكواب",
+      "category": "appliances"
+    }
+  ]
+}
